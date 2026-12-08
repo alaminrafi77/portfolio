@@ -10,6 +10,7 @@ import { CvEditorModal } from './components/retro/CvEditorModal';
 import { CvImportWizard } from './components/retro/CvImportWizard';
 import { CvPrintView } from './components/retro/CvPrintView';
 import { Windows95LoginModal } from './components/retro/Windows95LoginModal';
+import { PublicationsView } from './components/retro/PublicationsView';
 import { playRetroClick, playWinStartupChime, playRetroBeep } from './utils/audio';
 import profilePhoto from './assets/md_al_amin_rafi.jpg';
 
@@ -17,7 +18,11 @@ export default function App() {
   const [data, setData] = useState<PortfolioData>(() => {
     try {
       const saved = localStorage.getItem('alamin_cv_data_v6');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (!parsed.publications) parsed.publications = initialPortfolioData.publications;
+        return parsed;
+      }
 
       // Auto-clear older versions to ensure exact match with justinrafi007
       localStorage.removeItem('alamin_cv_data');
@@ -349,6 +354,15 @@ export default function App() {
                         <button
                           onClick={() => {
                             playRetroClick(soundEnabled);
+                            setActiveTab('publications');
+                          }}
+                          className="px-3 py-1.5 bevel-button font-bold text-xs text-[#800000]"
+                        >
+                          📰 Publications →
+                        </button>
+                        <button
+                          onClick={() => {
+                            playRetroClick(soundEnabled);
                             setActiveTab('education');
                           }}
                           className="px-3 py-1.5 bevel-button font-bold text-xs text-purple-900"
@@ -449,6 +463,47 @@ export default function App() {
                     </table>
                   </div>
                 </div>
+
+                {/* Featured Journal Publication */}
+                {(data.publications ?? []).length > 0 && (
+                  <div className="border-2 border-[#000080] bg-[#ffffee]">
+                    <div className="bg-[#000080] text-white px-2 py-1 text-xs font-bold flex justify-between items-center">
+                      <span>📰 LATEST PEER-REVIEWED PUBLICATION</span>
+                      <span className="text-[#ffff00] animate-pulse font-mono text-[10px]">★ NEW! ★</span>
+                    </div>
+                    {(data.publications ?? []).slice(0, 1).map((p) => (
+                      <div key={p.id} className="p-3 space-y-1.5">
+                        <p className="font-bold text-sm text-[#000080] font-serif leading-snug">{p.title}</p>
+                        <p className="text-[11px] text-gray-800">
+                          <b>{p.authors}</b> · <i>{p.journal}</i> ({p.journalShort}), Vol. {p.volume}({p.issue}), pp. {p.pages}, {p.year} · Published {p.published}
+                        </p>
+                        <p className="text-[11px] font-mono">
+                          DOI:{' '}
+                          <a href={p.articleUrl} target="_blank" rel="noreferrer" className="text-[#0000ee] underline">{p.doi}</a>
+                        </p>
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          <button
+                            onClick={() => {
+                              playRetroClick(soundEnabled);
+                              setActiveTab('publications');
+                            }}
+                            className="px-2.5 py-1 bevel-button font-bold text-[11px] text-[#000080]"
+                          >
+                            View Details →
+                          </button>
+                          {p.pdfUrl && (
+                            <a href={p.pdfUrl} target="_blank" rel="noreferrer" className="px-2.5 py-1 bevel-button font-bold text-[11px] text-red-700">
+                              📄 Full-Text PDF
+                            </a>
+                          )}
+                          <a href={p.articleUrl} target="_blank" rel="noreferrer" className="px-2.5 py-1 bevel-button font-bold text-[11px]">
+                            🌐 Journal Page
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Two Column Section: Research Highlights & Visitor Hit Counter */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -694,6 +749,11 @@ export default function App() {
               </div>
             )}
 
+            {/* TAB: PUBLICATIONS */}
+            {activeTab === 'publications' && (
+              <PublicationsView publications={data.publications ?? []} soundEnabled={soundEnabled} />
+            )}
+
             {/* TAB: EDUCATION & REFERENCES */}
             {activeTab === 'education' && (
               <div className="space-y-6">
@@ -907,6 +967,17 @@ export default function App() {
                     >
                       <span>🔬</span>
                       <span>Research & Academic Work</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        playRetroClick(soundEnabled);
+                        setActiveTab('publications');
+                        setStartMenuOpen(false);
+                      }}
+                      className="w-full text-left px-3 py-1.5 hover:bg-[#000080] hover:text-white flex items-center gap-2"
+                    >
+                      <span>📰</span>
+                      <span>Publications</span>
                     </button>
                     <button
                       onClick={() => {
