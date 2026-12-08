@@ -44,8 +44,6 @@ export const initialPortfolioData: PortfolioData = {
       details: 'Developed an automated system for extracting and mapping data from printed prescriptions using Tesseract OCR and custom-trained AI models with spaCy NLP for structured medical entity recognition.',
       technologies: ['Python', 'Tesseract OCR', 'spaCy NLP', 'Computer Vision', 'Data Processing'],
       keyFeature: 'Custom-trained spaCy NLP model paired with Tesseract OCR',
-      demoUrl: 'https://github.com/justinrafi007',
-      repoUrl: 'https://github.com/justinrafi007',
     },
     {
       id: 'proj-2',
@@ -56,8 +54,6 @@ export const initialPortfolioData: PortfolioData = {
       details: 'Designed and implemented a sentiment analysis system for E-commerce customer reviews using advanced Transformer-based models capable of processing both native Bengali script and phonetic Banglish text.',
       technologies: ['Python', 'Transformers', 'PyTorch / Hugging Face', 'NLP', 'Data Processing'],
       keyFeature: 'Dual-script transformer processing for native Bangla and Banglish phonetics',
-      demoUrl: 'https://github.com/justinrafi007',
-      repoUrl: 'https://github.com/justinrafi007',
     },
     {
       id: 'proj-3',
@@ -68,8 +64,8 @@ export const initialPortfolioData: PortfolioData = {
       details: 'Built a personalized content suggestion engine using Python and machine learning libraries, implementing recommendation algorithms to rank and suggest film titles based on user taste profiles.',
       technologies: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy', 'Machine Learning'],
       keyFeature: 'Personalized content suggestion engine using ML similarity metrics',
-      demoUrl: 'https://github.com/justinrafi007',
-      repoUrl: 'https://github.com/justinrafi007',
+      demoUrl: 'https://github.com/justinrafi007/Movie-Recommendation-System-main-Ai',
+      repoUrl: 'https://github.com/justinrafi007/Movie-Recommendation-System-main-Ai',
     },
     {
       id: 'proj-4',
@@ -80,8 +76,6 @@ export const initialPortfolioData: PortfolioData = {
       details: 'Designed an IoT-based system to track and log environmental telemetry data including temperature, humidity, and barometric indicators using Arduino microcontrollers and sensor arrays.',
       technologies: ['Arduino', 'C/C++', 'Sensors', 'IoT Hardware', 'Embedded Systems'],
       keyFeature: 'Autonomous sensor telemetry logging and environmental tracking',
-      demoUrl: 'https://github.com/justinrafi007',
-      repoUrl: 'https://github.com/justinrafi007',
     },
   ],
   researchWork: [
