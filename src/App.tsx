@@ -688,14 +688,16 @@ export default function App() {
                           ))}
                         </div>
 
+                        {proj.demoUrl && (
                         <a
-                          href={proj.demoUrl || data.personalInfo.github}
+                          href={proj.demoUrl}
                           target="_blank"
                           rel="noreferrer"
                           className="px-2.5 py-1 bevel-button font-bold text-xs text-[#000080]"
                         >
                           🔗 View on GitHub ({data.personalInfo.github.replace('https://github.com/', '').replace(/\/$/, '')})
                         </a>
+                        )}
                       </div>
                     </div>
                   ))}
