@@ -173,6 +173,20 @@ Email: ${ref.email} | Phone: ${ref.phone}
         </p>
       </section>
 
+      {/* Work Experience */}
+      <section className="mb-5">
+        <h2 className="text-xs font-sans font-bold uppercase tracking-wider text-black border-b border-gray-400 pb-1 mb-2">
+          Work Experience
+        </h2>
+        {data.experiences.map((e) => (
+          <div key={e.id} className="text-xs text-black leading-snug">
+            <p className="font-bold">{e.role} ({e.startDate} – {e.endDate})</p>
+            <p className="italic">{e.company}, {e.location}</p>
+            <p>{e.achievements.join(' ')}</p>
+          </div>
+        ))}
+      </section>
+
       {/* Skills */}
       <section className="mb-5">
         <h2 className="text-xs font-sans font-bold uppercase tracking-wider text-black border-b border-gray-400 pb-1 mb-2">
