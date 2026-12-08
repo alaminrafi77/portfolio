@@ -9,7 +9,7 @@ interface CvPrintViewProps {
 }
 
 export const CvPrintView: React.FC<CvPrintViewProps> = ({ data, onBack, soundEnabled }) => {
-  const { personalInfo, projects, researchWork, education, skillCategories, languages, references } = data;
+  const { personalInfo, projects, researchWork, publications = [], education, skillCategories, languages, references } = data;
 
   const handlePrint = () => {
     playRetroClick(soundEnabled);
@@ -66,6 +66,17 @@ ${researchWork
   .map(
     (r) => `
 - **${r.title}**: ${r.description}
+`
+  )
+  .join('\n')}
+
+---
+
+## PUBLICATIONS
+${publications
+  .map(
+    (p) => `
+- ${p.authors} (${p.year}). **${p.title}**. *${p.journal}*, ${p.volume}(${p.issue}), ${p.pages}. https://doi.org/${p.doi}
 `
   )
   .join('\n')}
@@ -210,6 +221,22 @@ Email: ${ref.email} | Phone: ${ref.phone}
           ))}
         </div>
       </section>
+
+      {/* Publications */}
+      {publications.length > 0 && (
+        <section className="mb-5">
+          <h2 className="text-xs font-sans font-bold uppercase tracking-wider text-black border-b border-gray-400 pb-1 mb-2">
+            Publications
+          </h2>
+          <div className="space-y-2 text-xs">
+            {publications.map((p) => (
+              <p key={p.id} className="text-black leading-snug">
+                {p.authors} ({p.year}). <span className="font-bold">{p.title}</span>. <i>{p.journal}</i>, {p.volume}({p.issue}), {p.pages}. https://doi.org/{p.doi}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Education */}
       <section className="mb-5">
