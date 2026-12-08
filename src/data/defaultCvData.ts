@@ -3,12 +3,12 @@ import { PortfolioData, GuestbookEntry } from '../types/portfolio';
 export const initialPortfolioData: PortfolioData = {
   personalInfo: {
     name: 'MD AL AMIN RAFI',
-    title: 'AI & Machine Learning Specialist · M.Sc. in Applied AI Candidate',
+    title: 'AI & Machine Learning Engineer',
     tagline: 'Pursuing Master in Applied Artificial Intelligence at UNITAR International University, Malaysia · B.Sc. in CSE',
     email: 'alaminrafi004@gmail.com',
     phone: '+60 142511993',
-    location: 'Bandar Sunway, 46150 Petaling Jaya, Selangor, Malaysia',
-    bio: 'Computer Science and Engineering graduate (B.Sc.) now pursuing a Master in Applied Artificial Intelligence, while independently working on AI and machine learning projects. Specializing in AI, machine learning, and cybersecurity, and proficient in Python and Java, with hands-on experience building intelligent systems (AI prescription analysis using Tesseract OCR & spaCy NLP) and full-stack web applications. Eager to apply technical expertise in an innovation-driven organization.',
+    location: 'Petaling Jaya, Selangor, Malaysia',
+    bio: 'Computer Science graduate pursuing a Master in Applied AI, with a peer-reviewed journal publication on AI in medical diagnosis. Builds NLP and machine learning projects, and has experience in IT operations with a background in cybersecurity and web development.',
     philosophy: 'Building intelligent, secure systems from first principles—combining machine learning, NLP, computer vision, and cybersecurity rigor.',
     github: 'https://github.com/justinrafi007',
     linkedin: 'https://linkedin.com/in/alaminrafi',
@@ -20,35 +20,18 @@ export const initialPortfolioData: PortfolioData = {
   experiences: [
     {
       id: 'exp-1',
-      role: 'Graduate AI Researcher & Developer',
-      company: 'UNITAR International University / Independent Research',
-      location: 'Petaling Jaya, Selangor, Malaysia',
-      startDate: '2024',
-      endDate: 'Present',
-      isCurrent: true,
-      description: 'Conducting graduate research in Applied Artificial Intelligence, NLP models, and machine learning architectures.',
-      achievements: [
-        'Researching and developing transformer-based models for complex multilingual text processing (Bangla & Banglish sentiment classification).',
-        'Investigating AI integration into cloud security frameworks for automated threat detection and incident mitigation.',
-        'Developing OCR and NLP pipelines for printed medical prescription parsing using Tesseract OCR and custom spaCy entity models.',
-      ],
-      technologies: ['Python', 'PyTorch', 'Transformers', 'spaCy', 'Tesseract OCR', 'Linux'],
-    },
-    {
-      id: 'exp-2',
-      role: 'Computer Science Graduate & Project Developer',
-      company: 'City University',
-      location: 'Dhaka, Bangladesh',
-      startDate: '2022',
-      endDate: '2025',
+      role: 'IT Operations Intern',
+      company: 'A&R Entrepreneur Resources Sdn. Bhd.',
+      location: 'Petaling Jaya',
+      startDate: 'Oct 2026',
+      endDate: 'Nov 2026',
       isCurrent: false,
-      description: 'Completed Bachelor of Science in Computer Science and Engineering with high focus on AI, algorithms, and cybersecurity.',
+      description: 'IT operations internship.',
       achievements: [
-        'Built full-stack software and AI solutions including machine learning recommendation engines and IoT embedded hardware systems.',
-        'Conducted academic research on NFC communication security loopholes and vulnerability assessments.',
-        'Engineered bare-metal applications in x86 Assembly Language, demonstrating low-level hardware and memory architecture expertise.',
+        'IT support and troubleshooting for hardware and software issues.',
+        'System monitoring, IT asset records and incident reporting.',
       ],
-      technologies: ['Python', 'Java', 'JavaScript', 'HTML/CSS', 'x86 Assembly', 'Cisco Networking', 'C/C++'],
+      technologies: ['IT Support', 'System Monitoring', 'Asset Records', 'Incident Reporting'],
     },
   ],
   projects: [
@@ -97,18 +80,6 @@ export const initialPortfolioData: PortfolioData = {
       details: 'Designed an IoT-based system to track and log environmental telemetry data including temperature, humidity, and barometric indicators using Arduino microcontrollers and sensor arrays.',
       technologies: ['Arduino', 'C/C++', 'Sensors', 'IoT Hardware', 'Embedded Systems'],
       keyFeature: 'Autonomous sensor telemetry logging and environmental tracking',
-      demoUrl: 'https://github.com/justinrafi007',
-      repoUrl: 'https://github.com/justinrafi007',
-    },
-    {
-      id: 'proj-5',
-      title: 'Restaurant Billing System (x86 Assembly)',
-      category: 'Low-Level & Assembly',
-      year: '2022',
-      summary: 'High-efficiency bare-metal billing and order calculation software programmed in x86 Assembly Language.',
-      details: 'Developed an efficient point of sale and billing application directly in x86 Assembly Language, managing registers, memory addressing modes, and BIOS interrupts with zero runtime overhead.',
-      technologies: ['x86 Assembly', 'DOSBox / EMU8086', 'Computer Architecture', 'Low-Level Memory'],
-      keyFeature: 'Pure register-level computation and bare-metal execution in x86 Assembly',
       demoUrl: 'https://github.com/justinrafi007',
       repoUrl: 'https://github.com/justinrafi007',
     },
@@ -213,6 +184,14 @@ export const initialPortfolioData: PortfolioData = {
   ],
   skillCategories: [
     {
+      category: 'Data & Research',
+      skills: [
+        { name: 'PLS-SEM', level: 85, note: 'Structural equation modelling' },
+        { name: 'Survey Design', level: 85, note: 'Questionnaire-based research' },
+        { name: 'Statistical Analysis (R, SEMinR)', level: 85, note: 'Bootstrapping & model assessment' },
+      ],
+    },
+    {
       category: 'Artificial Intelligence & Machine Learning',
       skills: [
         { name: 'Model Training & Evaluation', level: 92, note: 'Supervised & unsupervised models' },
@@ -299,7 +278,7 @@ export const initialPortfolioData: PortfolioData = {
       badgeCode: 'SPACY-NLP-882',
     },
   ],
-  pdfCvPath: '/assets/aistudio/C.V_75e6b025.pdf',
+  pdfCvPath: '/MD_AL_AMIN_RAFI_CV.pdf',
 };
 
 export const initialGuestbookEntries: GuestbookEntry[] = [
