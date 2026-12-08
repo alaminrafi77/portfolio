@@ -58,6 +58,7 @@ export const TerminalView: React.FC<TerminalViewProps> = ({ data, soundEnabled, 
               <p><span className="text-cyan-300 font-bold">skills</span> - Print technical competencies</p>
               <p><span className="text-cyan-300 font-bold">exp</span> or <span className="text-cyan-300 font-bold">experience</span> - Print work history</p>
               <p><span className="text-cyan-300 font-bold">projects</span> - List software projects</p>
+              <p><span className="text-cyan-300 font-bold">pubs</span> - List peer-reviewed publications</p>
               <p><span className="text-cyan-300 font-bold">edu</span> - View education & degree info</p>
               <p><span className="text-cyan-300 font-bold">contact</span> - Output email & channels</p>
               <p><span className="text-cyan-300 font-bold">theme [win95|netscape|geocities|cern91]</span> - Switch UI theme</p>
@@ -78,6 +79,22 @@ export const TerminalView: React.FC<TerminalViewProps> = ({ data, soundEnabled, 
             <p className="text-gray-300"><span className="text-cyan-300 font-bold">Core Neural Domains:</span> Transformers, Deep Learning, Fine-Tuning (LoRA/QLoRA), Retrieval-Augmented Generation (RAG), Computer Vision (YOLO/ViT), and MLOps.</p>
             <p className="text-gray-300"><span className="text-cyan-300 font-bold">Primary Frameworks:</span> PyTorch, Hugging Face, OpenCV, LangChain, CUDA, Docker.</p>
             <p className="text-emerald-300 italic">"Advancing applied machine intelligence through rigorous mathematical foundations and scalable inference architectures."</p>
+          </div>
+        );
+        break;
+
+      case 'pubs':
+      case 'publications':
+        response = (
+          <div className="space-y-2 text-xs">
+            <p className="text-yellow-300 font-bold">=== PEER-REVIEWED PUBLICATIONS ===</p>
+            {(data.publications ?? []).map((p, i) => (
+              <div key={p.id} className="space-y-0.5">
+                <p className="text-white font-bold">[{i + 1}] {p.title}</p>
+                <p className="text-gray-300">{p.authors} · {p.journal}, {p.volume}({p.issue}), {p.pages}, {p.year}</p>
+                <p className="text-cyan-300">DOI: https://doi.org/{p.doi}</p>
+              </div>
+            ))}
           </div>
         );
         break;
