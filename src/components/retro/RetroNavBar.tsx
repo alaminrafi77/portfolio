@@ -333,6 +333,14 @@ export const RetroNavBar: React.FC<RetroNavBarProps> = ({
         </button>
 
         <button
+          onClick={() => handleTabChange('publications')}
+          className={`flex items-center gap-1 px-2.5 py-1 bevel-button text-xs font-bold ${currentTab === 'publications' ? 'bevel-inset bg-[#dfdfdf]' : ''}`}
+        >
+          <span>📰</span>
+          <span>Publications</span>
+        </button>
+
+        <button
           onClick={() => handleTabChange('education')}
           className={`flex items-center gap-1 px-2.5 py-1 bevel-button text-xs font-bold ${currentTab === 'education' ? 'bevel-inset bg-[#dfdfdf]' : ''}`}
         >
