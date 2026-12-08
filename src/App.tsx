@@ -340,7 +340,7 @@ export default function App() {
                           }}
                           className="px-3 py-1.5 bevel-button font-bold text-xs"
                         >
-                          View 5 Projects →
+                          View {data.projects.length} Projects →
                         </button>
                         <button
                           onClick={() => {
@@ -387,12 +387,18 @@ export default function App() {
                 <div>
                   <h3 className="font-bold text-xs font-mono text-[#000080] border-b-2 border-[#000080] pb-1 mb-2 flex items-center justify-between">
                     <span>⚡ CANDIDATE CV TELEMETRY & VERIFIED CREDENTIALS</span>
-                    <span className="text-[10px] text-gray-500 font-normal">SOURCE: C.V_75e6b025.PDF</span>
+                    <span className="text-[10px] text-gray-500 font-normal">SOURCE: MD_AL_AMIN_RAFI_CV.PDF</span>
                   </h3>
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs border border-gray-400 border-collapse">
                       <tbody>
+                        {data.experiences.map((e) => (
+                          <tr key={e.id} className="border-b border-gray-400">
+                            <td className="p-2 font-bold font-mono border-r border-gray-400 bg-[#e0e0e0]">Work Experience</td>
+                            <td className="p-2 font-mono"><strong>{e.role}</strong> — {e.company} ({e.startDate} – {e.endDate}). {e.achievements.join(' ')}</td>
+                          </tr>
+                        ))}
                         <tr className="bg-[#f0f0f0] border-b border-gray-400">
                           <td className="p-2 font-bold font-mono w-1/4 border-r border-gray-400 bg-[#e0e0e0]">
                             Current Academic Degree
@@ -876,7 +882,7 @@ export default function App() {
                 rel="noreferrer"
                 className="text-red-700 underline font-bold"
               >
-                📄 View C.V_75e6b025.pdf
+                📄 View MD_AL_AMIN_RAFI_CV.pdf
               </a>
               <span className="text-sm">🔑</span>
             </div>
