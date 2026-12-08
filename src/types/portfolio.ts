@@ -49,6 +49,32 @@ export interface ResearchWork {
   keyInsights: string[];
 }
 
+export interface Publication {
+  id: string;
+  title: string;
+  authors: string;
+  journal: string;
+  journalShort: string;
+  volume: string;
+  issue: string;
+  pages: string;
+  year: string;
+  issn: string;
+  publisher: string;
+  doi: string;
+  articleUrl: string;
+  pdfUrl?: string;
+  certificateUrl?: string;
+  received: string;
+  accepted: string;
+  published: string;
+  type: string;
+  abstract: string;
+  keyFindings: string[];
+  methods: string[];
+  keywords: string[];
+}
+
 export interface Education {
   id: string;
   institution: string;
@@ -103,6 +129,7 @@ export interface PortfolioData {
   experiences: WorkExperience[];
   projects: Project[];
   researchWork: ResearchWork[];
+  publications?: Publication[];
   education: Education[];
   skillCategories: SkillCategory[];
   languages: LanguageSkill[];
@@ -113,4 +140,4 @@ export interface PortfolioData {
 
 export type RetroTheme = 'win95' | 'netscape' | 'geocities' | 'cern91';
 
-export type ActiveTab = 'overview' | 'skills' | 'projects' | 'research' | 'education' | 'guestbook' | 'terminal' | 'editor';
+export type ActiveTab = 'overview' | 'skills' | 'projects' | 'research' | 'publications' | 'education' | 'guestbook' | 'terminal' | 'editor';
