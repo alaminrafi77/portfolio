@@ -3,7 +3,7 @@ import { PortfolioData, GuestbookEntry } from '../types/portfolio';
 export const initialPortfolioData: PortfolioData = {
   personalInfo: {
     name: 'MD AL AMIN RAFI',
-    title: 'AI & Machine Learning Engineer',
+    title: 'AI Engineer & AI Researcher',
     tagline: 'Pursuing Master in Applied Artificial Intelligence at UNITAR International University, Malaysia · B.Sc. in CSE',
     email: 'alaminrafi004@gmail.com',
     phone: '+60 142511993',
@@ -11,7 +11,7 @@ export const initialPortfolioData: PortfolioData = {
     bio: 'Computer Science graduate pursuing a Master in Applied AI, with a peer-reviewed journal publication on AI in medical diagnosis. Builds NLP and machine learning projects, and has experience in IT operations with a background in cybersecurity and web development.',
     philosophy: 'Building intelligent, secure systems from first principles—combining machine learning, NLP, computer vision, and cybersecurity rigor.',
     github: 'https://github.com/justinrafi007',
-    linkedin: 'https://linkedin.com/in/alaminrafi',
+    linkedin: 'https://www.linkedin.com/in/alamin-rafi-723784428/',
     portfolioUrl: 'https://github.com/justinrafi007',
     photoUrl: './md_al_amin_rafi.jpg',
     availableForHire: true,
