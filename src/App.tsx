@@ -274,7 +274,7 @@ export default function App() {
                     <div className="flex-1 space-y-2 text-center md:text-left">
                       <div className="border-b border-[#000080] pb-2">
                         <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#000080] tracking-tight">
-                          {data.personalInfo.name}
+                          {data.personalInfo.name} (Alamin Rafi)
                         </h1>
                         <p className="text-sm font-bold text-[#b30000] font-mono mt-0.5">
                           {data.personalInfo.title}
