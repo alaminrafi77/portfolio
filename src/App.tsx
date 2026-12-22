@@ -301,6 +301,9 @@ export default function App() {
                               {data.personalInfo.github}
                             </a>
                           </p>
+                          <p>
+                            <a href="https://www.linkedin.com/in/alamin-rafi-723784428/" target="_blank" rel="me noreferrer" className="text-[#000080] underline font-bold">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Md-Al-Amin-Rafi" target="_blank" rel="me noreferrer" className="text-[#000080] underline font-bold">ResearchGate</a>
+                          </p>
                         </div>
                       </div>
 
