@@ -45,8 +45,6 @@ export const initialPortfolioData: PortfolioData = {
       technologies: ['Python', 'Scikit-Learn', 'NumPy / SciPy', 'Streamlit', 'FastAPI', 'PostgreSQL', 'Docker'],
       keyFeature: 'Demand forecast feeding a Monte Carlo simulation and risk-limited optimizer',
       liveUrl: '/projects/supplytwin/',
-      demoUrl: 'https://github.com/justinrafi007/supplytwin',
-      repoUrl: 'https://github.com/justinrafi007/supplytwin',
     },
     {
       id: 'proj-1',
