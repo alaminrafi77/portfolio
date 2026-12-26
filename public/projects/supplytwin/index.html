@@ -9,70 +9,85 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SupplyTwin: AI supply chain digital twin (live demo)">
-<meta property="og:description" content="Test a stock order before buying it: demand forecast, 5,000 simulated futures, and the best quantity and price.">
+<meta property="og:description" content="Test a stock order before buying it: demand forecast, thousands of simulated futures, and the best quantity and price.">
 <meta property="og:url" content="https://arafi.tech/projects/supplytwin/">
 <meta property="og:image" content="https://arafi.tech/md_al_amin_rafi.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SupplyTwin","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://arafi.tech/projects/supplytwin/","author":{"@type":"Person","name":"Md Al Amin Rafi","url":"https://arafi.tech/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14202b;--mut:#566573;--line:#dbe1e6;--bg:#f3f5f7;--blue:#2a78d6;--red:#d9403f;--org:#eb6834;color-scheme:light}
+:root{--ink:#e8eef3;--mut:#9aabb8;--line:#26343f;--bg:#0c1318;--card:#141e26;--fld:#0f181e;--bd:#435563;--blue:#3987e5;--red:#e66767;--org:#e0703a;--grn:#1fa97a;--grid:#22303a;--lnk:#86baf3;--btn:#2a6fc4;color-scheme:dark}
+[data-th=light]{--ink:#14202b;--mut:#566573;--line:#dbe1e6;--bg:#f3f5f7;--card:#fff;--fld:#fff;--bd:#b4bfc8;--blue:#2a78d6;--red:#d9403f;--org:#eb6834;--grn:#13805b;--grid:#e6eaee;--lnk:#1c5cab;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:#1c5cab}
+a{color:var(--lnk)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-header{background:var(--ink);color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
-header h1{font-size:18px;margin:0;font-weight:600}
-header p{margin:0;color:#b9c6d1;flex:1;min-width:200px}
-header a{color:#fff}
-.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
-aside{padding:20px;border-right:1px solid var(--line);background:#fff}
+header{background:var(--card);padding:12px 24px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+header h1{font-size:19px;margin:0;font-weight:600}
+header p{margin:0;color:var(--mut);flex:1;min-width:200px}
+.wrap{display:grid;grid-template-columns:262px minmax(0,1fr);max-width:1500px;margin:0 auto}
+aside{padding:20px;border-right:1px solid var(--line)}
 main{padding:20px 24px 40px;min-width:0}
 label{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
-input,select{display:block;width:100%;margin-top:3px;padding:7px 9px;font:inherit;color:var(--ink);background:#fff;border:1px solid #b4bfc8;border-radius:5px}
-button{font:inherit;cursor:pointer;border-radius:5px;border:1px solid #b4bfc8;background:#fff;color:var(--ink);padding:7px 14px}
-button.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+input,select{display:block;width:100%;margin-top:3px;padding:7px 9px;font:inherit;color:var(--ink);background:var(--fld);border:1px solid var(--bd);border-radius:5px}
+input[type=range]{padding:0;accent-color:var(--blue)}
+button{font:inherit;cursor:pointer;border-radius:5px;border:1px solid var(--bd);background:var(--card);color:var(--ink);padding:7px 14px}
+button:hover{border-color:var(--blue)}
+button.go{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:500}
 button:disabled{opacity:.6;cursor:default}
 summary{cursor:pointer;font-weight:500;margin:4px 0 12px}
 .note{font-size:13px;color:var(--mut);max-width:75ch}
-#say{font-size:21px;line-height:1.4;font-weight:500;margin:0 0 16px;max-width:60ch;text-wrap:balance}
-[role=tablist]{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px}
-[role=tab]{border:0;background:none;border-radius:0;padding:9px 12px;color:var(--mut);white-space:nowrap;border-bottom:3px solid transparent}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:start;justify-content:space-between;margin-bottom:16px}
+#say{font-size:21px;line-height:1.4;font-weight:500;margin:0;max-width:56ch;flex:1 1 380px;text-wrap:balance}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+#msg{flex-basis:100%;margin:0}#msg:empty{display:none}
+[role=tablist]{display:flex;gap:2px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);padding:0 14px}
+[role=tab]{border:0;background:none;border-radius:0;padding:10px 11px;color:var(--mut);white-space:nowrap;border-bottom:3px solid transparent}
 [role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--blue)}
 [role=tab]:focus-visible{outline-offset:-2px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));background:#fff;border:1px solid var(--line);border-radius:7px;margin:0 0 18px;padding:6px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));background:var(--card);border:1px solid var(--line);border-radius:7px;margin:0 0 16px;padding:6px 0}
 .kpi div{padding:9px 16px}
 .kpi dt{font-size:13px;color:var(--mut)}
 .kpi dd{margin:0;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
 .kpi small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
-figure{margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:14px 16px}
+.two{display:grid;gap:0 16px}
+@media(min-width:1100px){.two{grid-template-columns:1fr 1fr}}
+figure{margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:14px 16px;min-width:0}
 figcaption{font-weight:600;margin-bottom:6px}
 .leg{font-weight:400;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 16px}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
 svg{display:block;width:100%}
 svg text{font:12px "IBM Plex Sans",system-ui,sans-serif;fill:var(--mut)}
 svg text.v{fill:var(--ink)}
+svg text.b{font-size:16px;font-weight:600;fill:var(--ink)}
 [data-t]:hover{opacity:.75}
 .row{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:16px}
-.row label{margin:0;width:165px}
-.scroll{overflow-x:auto}
+.row label{margin:0;width:175px}
+.play{margin:8px 0 0}.play label{flex:1;min-width:150px;width:auto}
+.scroll{overflow-x:auto;margin-bottom:16px}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{font-weight:500;color:var(--mut)}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:5px;display:none;z-index:9;white-space:pre-line}
+td button{padding:2px 9px;font-size:13px}
+#log{display:grid;gap:10px;margin:0 0 16px;max-width:80ch}
+#log p{margin:0;padding:10px 14px;border-radius:7px;background:var(--card);border:1px solid var(--line);white-space:pre-line}
+#log p.q{justify-self:end;background:var(--btn);border-color:var(--btn);color:#fff}
+.ask{display:flex;gap:8px;max-width:80ch;margin-bottom:12px}.ask input{margin:0;flex:1;min-width:0}
+.err{color:var(--red)}
+#tip{position:fixed;pointer-events:none;background:#000;color:#fff;border:1px solid #435563;font-size:13px;padding:6px 10px;border-radius:5px;display:none;z-index:9;white-space:pre-line}
 footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
-@media(max-width:820px){.wrap{display:block}aside{border-right:0;border-bottom:1px solid var(--line)}#f{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#f>:first-child,#f details,#f button{grid-column:1/-1}header{padding:12px 20px}main{padding:20px 16px 40px}#say{font-size:18px}}
+@media(max-width:820px){.wrap{display:block}aside{border-right:0;border-bottom:1px solid var(--line)}#f{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#f>:first-child,#f details,#f button{grid-column:1/-1}header{padding:12px 16px}main{padding:18px 16px 40px}aside{padding:16px}#say{font-size:18px}}
 </style>
 </head>
 <body>
-<header><h1>SupplyTwin</h1><p>Test a stock order before you pay for it</p><a href="https://github.com/justinrafi007/supplytwin">Source code</a><a href="/">Portfolio</a></header>
-<div class="wrap">
-<aside><form id="f"></form><p class="note">Sample products and sales are synthetic. Plan date: 4 January 2027.</p></aside>
-<main>
-<p id="say" aria-live="polite"></p>
+<header><h1>SupplyTwin</h1><p>AI digital twin of a stock order</p><button type="button" id="th">Light theme</button><a href="https://github.com/justinrafi007/supplytwin">Source code</a><a href="/">Portfolio</a></header>
 <div role="tablist" aria-label="Analysis"></div>
+<div class="wrap">
+<aside><form id="f"></form><p class="note">The four sample products use synthetic sales. Plan date: 4 January 2027.</p></aside>
+<main>
+<div class="top"><p id="say" aria-live="polite"></p><div class="act"><button type="button" id="save">Save plan</button><button type="button" id="share">Copy link</button><button type="button" id="rep">Download report</button></div><p id="msg" class="note" role="status"></p></div>
 <section id="v" role="tabpanel" tabindex="-1"></section>
-<footer class="note"><p><strong>How this demo works.</strong> The demand forecasts were trained in Python with scikit-learn (gradient boosting against a Poisson GLM, chosen by a 90-day backtest). The simulation, optimizer and scenarios are a JavaScript version of the project's Python engine and run live in your browser, so nothing you type leaves this page.</p><p>The full Python application adds CSV and Excel import, a Claude-powered assistant, a portfolio view, Excel reports, an audit log and a REST API. <a href="https://github.com/justinrafi007/supplytwin">See the code on GitHub</a>. Built by <a href="/">Md Al Amin Rafi</a>.</p></footer>
+<footer class="note"><p><strong>How this demo works.</strong> The sample forecasts were trained in Python with scikit-learn (gradient boosting against a Poisson GLM, chosen by a backtest on the last 90 days). The simulation, optimizer, scenarios and restocking are a JavaScript version of the project's Python engine. The day-by-day replay, budget planner, stress map and in-browser training were built for this demo. Everything runs in your browser, so nothing you type or upload leaves this page.</p><p>The full Python application adds a Claude-powered assistant, Excel import and reports, an audit log and a REST API. <a href="https://github.com/justinrafi007/supplytwin">See the code on GitHub</a>. Built by <a href="/">Md Al Amin Rafi</a>.</p></footer>
 </main>
 </div>
 <div id="tip"></div>
@@ -82,7 +97,7 @@ const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const dec=(s,m)=>Array.from({length:s.length/2},(_,i)=>(A.indexOf(s[2*i])*64+A.indexOf(s[2*i+1]))/4095*m);
 D.forEach(d=>{d.b=dec(d.b,d.bm);d.w=dec(d.w,d.wm)});
 const $=s=>document.querySelector(s),START=Date.UTC(2027,0,4),DAY=864e5;
-const num=x=>Math.round(x).toLocaleString('en-US').replace('-','\u2212'),rm=x=>(x<0?'\u2212':'')+'RM'+num(Math.abs(x)),sg=x=>(x>0?'+':'')+rm(x),pc=x=>(x*100).toFixed(1)+'%';
+const num=x=>(Math.round(x)||0).toLocaleString('en-US').replace('-','\u2212'),rm=x=>(x<0?'\u2212':'')+'RM'+num(Math.abs(x)),sg=x=>(x>0?'+':'')+rm(x),pc=x=>(x*100).toFixed(1)+'%';
 const day=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'});
 
 /* ---------- engine ---------- */
@@ -117,7 +132,7 @@ function simMany(p,qs,price,n){
       r.pr[i]=rev-cost;r.rev+=rev;r.cost+=cost;r.sold+=sold;r.left+=rec-sold;r.lost+=c-sold;if(out)r.so++;r.days+=out?lo-a+1:Math.max(H-a,0)}
   }
   return R.map((r,j)=>{const s=Float64Array.from(r.pr).sort();let t=0,l=0;for(const x of s){t+=x;if(x<0)l++}
-    return{q:qs[j],price,profit:t/n,loss:l/n,var5:s[Math.floor(.05*(n-1))],roi:t/r.cost,so:r.so/n,lost:r.lost/n,left:r.left/n,days:r.days/n,fr:r.sold/Math.max(dem,1),arrive:arr/n,s}})}
+    return{q:qs[j],price,profit:t/n,loss:l/n,var5:s[Math.floor(.05*(n-1))],cvar:s.slice(0,Math.max(1,Math.floor(.05*n))).reduce((a,b)=>a+b)/Math.max(1,Math.floor(.05*n)),roi:t/r.cost,so:r.so/n,lost:r.lost/n,left:r.left/n,days:r.days/n,fr:r.sold/Math.max(dem,1),arrive:arr/n,s}})}
 const sim=(p,n=5000)=>simMany(p,[p.qty],p.price,n)[0];
 const SCEN=[['Base plan',{}],['Shipping 15 days late',{delay:15}],['Shipping 30 days late',{delay:30}],['Demand 20% lower',{shock:-.2}],['Demand 20% higher',{shock:.2}],['Purchase cost 10% higher',{cshock:.1}],['Currency swings (FX 10%)',{fx:.1}],['Supplier ships only 90%',{fill:.9}],['Worst case: late, weak demand, higher cost',{delay:15,shock:-.2,cshock:.1}]];
 function sens(p,n=2000){const b=sim(p,n).profit,T=[['Demand',f=>({shock:(1+p.shock)*f-1})],['Selling price',f=>({price:p.price*f})],['Purchase cost',f=>({cshock:(1+p.cshock)*f-1})],['Shipping time',f=>({lead:Math.round(p.lead*f)})],['Quantity',f=>({qty:Math.floor(p.qty*f)})],['Clearance price',f=>({salv:p.salv*f})],['Freight',f=>({freight:p.freight*f})]];
@@ -129,38 +144,41 @@ const F=[['qty','Quantity (pcs)',1,1e6,100],['price','Selling price (RM)',.5,1e5
 G=[['vari','Random delay, up to (days)',0,60,1],['window','Selling window from order (days)',60,240,5],['freight','Freight per piece (RM)',0,1e4,.1],['salv','Clearance price for leftovers (RM)',0,1e5,.5],['hold','Holding cost (% per year)',0,200,1],['unc','Demand uncertainty (%)',5,80,1],['fx','Currency swings (%)',0,30,1],['fill','Supplier delivers (%)',50,100,1]],P100=['hold','unc','fx','fill'];
 const fld=([k,l,a,b,s])=>`<label>${l}<input type="number" name="${k}" min="${a}" max="${b}" step="any" data-s="${s}" required></label>`;
 $('#f').innerHTML=`<label>Product<select name="sku">${D.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('')}</select></label>${F.map(fld).join('')}<details><summary>Costs and risk</summary>${G.map(fld).join('')}</details><button type="button" id="rs">Reset to defaults</button>`;
-const E=$('#f').elements;let P,R,OPT=null,CUS={delay:15,shock:-10,cshock:0,fill:100},SL=95,OC=500,LIM=10,busy=0;
+const E=$('#f').elements;let P,R,OPT=null,CUS={delay:15,shock:-10,cshock:0,fill:100},SL=95,OC=500,LIM=10,busy=0,OBJ='profit';const opts=()=>{const v=E.sku.value;E.sku.innerHTML=D.map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join('');if(v)E.sku.value=v};
 function defaults(){const d=D[+E.sku.value],v={...d,vari:7,window:150,hold:25,unc:d.unc*100,fx:0,fill:100};[...F,...G].forEach(([k])=>E[k].value=+(+v[k]).toFixed(2));OPT=null;read()}
 function read(){const p={d:D[+E.sku.value],delay:0,shock:0,cshock:0};
   for(const[k,,a,b]of[...F,...G]){let x=parseFloat(E[k].value);if(!isFinite(x))return;x=Math.min(b,Math.max(a,x));if(['qty','lead','vari','window'].includes(k))x=Math.round(x);p[k]=P100.includes(k)?x/100:x}
-  P=p;OPT=null;busy++;R=sim(P);draw()}
+  P=p;OPT=null;busy++;PF=null;DAYN=0;R=sim(P);draw()}
 let tm;$('#f').addEventListener('input',e=>{if(e.target.name==='sku')return defaults();clearTimeout(tm);tm=setTimeout(read,250)});
 $('#f').addEventListener('submit',e=>e.preventDefault());$('#rs').onclick=defaults;
 
 /* ---------- charts ---------- */
-const W=()=>Math.max(300,$('#v').clientWidth-34),esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+let WF=1;const W=()=>Math.max(WF<1?260:280,Math.floor(($('#v').clientWidth-(WF<1?16:0))*WF)-34),esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const fig=(t,svg,leg='')=>`<figure><figcaption>${t}${leg?`<div class="leg">${leg}</div>`:''}</figcaption>${svg}</figure>`;
 const key=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`,kpi=a=>`<dl class="kpi">${a.map(([k,v,s])=>`<div><dt>${k}</dt><dd>${v}${s?`<small>${s}</small>`:''}</dd></div>`).join('')}</dl>`;
 const svg=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="${esc(l)}">${b}</svg>`;
 function ticks(a,b,n=5){const s0=(b-a||1)/n,m=10**Math.floor(Math.log10(s0)),s=[1,2,5,10].find(x=>x*m>=s0)*m,o=[];for(let x=Math.ceil(a/s)*s;x<=b+1e-9;x+=s)o.push(x);return o}
-const short=x=>Math.abs(x)>=1e6?(x/1e6).toFixed(1)+'M':Math.abs(x)>=1e4?Math.round(x/1e3)+'k':num(x);
+const short=x=>Math.abs(x)>=1e6?(x/1e6).toFixed(1)+'M':Math.abs(x)>=1e4?num(x/1e3)+'k':num(x);
 function hist(r){const w=W(),h=270,s=r.s,a=s[0],b=s[s.length-1],n=w<500?30:50,st=(b-a)/n||1,c=Array(n).fill(0);s.forEach(x=>c[Math.min(n-1,Math.floor((x-a)/st))]++);
   const m=Math.max(...c),X=v=>8+(v-a)/(st*n)*(w-16),Y=v=>h-28-v/m*(h-58);let o='';
   c.forEach((k,i)=>{const lo=a+i*st;o+=`<rect data-t="${esc(rm(lo)+' to '+rm(lo+st)+'\n'+pc(k/s.length)+' of futures')}" x="${X(lo)+1}" y="${Y(k)}" width="${Math.max(1,X(lo+st)-X(lo)-2)}" height="${h-28-Y(k)}" rx="2" fill="${lo+st/2<0?'var(--red)':'var(--blue)'}"/>`});
   ticks(a,b,w<500?3:6).forEach(t=>o+=`<text x="${X(t)}" y="${h-8}" text-anchor="middle">${short(t)}</text>`);
-  const mx=X(r.profit);o+=`<line x1="${mx}" x2="${mx}" y1="22" y2="${h-28}" stroke="#14202b" stroke-dasharray="4 3"/><text class="v" x="${mx+(mx>w*.6?-6:6)}" y="16" text-anchor="${mx>w*.6?'end':'start'}">Average ${rm(r.profit)}</text>`;
+  const mx=X(r.profit);o+=`<line x1="${mx}" x2="${mx}" y1="22" y2="${h-28}" stroke="var(--ink)" stroke-dasharray="4 3"/><text class="v" x="${mx+(mx>w*.6?-6:6)}" y="16" text-anchor="${mx>w*.6?'end':'start'}">Average ${rm(r.profit)}</text>`;
   return svg(w,h,o,`Histogram of simulated profit, average ${rm(r.profit)}`)}
-function lines(S,xf,tf,h=290){const w=W(),pts=S.flatMap(s=>s.p),x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),m=Math.max(...pts.map(p=>p[1]))*1.05,X=v=>46+(v-x0)/(x1-x0)*(w-62),Y=v=>h-26-v/m*(h-38);let o='';
-  ticks(0,m,4).forEach(t=>o+=`<line x1="46" x2="${w-16}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e6eaee"/><text x="40" y="${Y(t)+4}" text-anchor="end">${short(t)}</text>`);
+function lines(S,xf,tf,h=290,cur){const w=W(),pts=S.flatMap(s=>s.p),rs=S.flatMap(s=>s.r||[]),x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),m=Math.max(...pts.map(p=>p[1]),...rs.map(r=>r[2]),1)*1.05,mn=Math.min(0,...pts.map(p=>p[1]),...rs.map(r=>r[1])),X=v=>46+(v-x0)/(x1-x0)*(w-62),Y=v=>h-26-(v-mn)/(m-mn)*(h-38);let o='';
+  ticks(mn,m,4).forEach(t=>o+=`<line x1="46" x2="${w-16}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t==0&&mn<0?'var(--mut)':'var(--grid)'}"/><text x="40" y="${Y(t)+4}" text-anchor="end">${short(t)}</text>`);
   const nt=w<500?3:6;for(let i=0;i<=nt;i++){const v=x0+(x1-x0)*i/nt;o+=`<text x="${X(v)}" y="${h-6}" text-anchor="${i==0?'start':i==nt?'end':'middle'}">${xf(v)}</text>`}
-  S.forEach(s=>{o+=`<path d="M${s.p.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="${s.c}" stroke-width="2"/>`;s.p.forEach(p=>o+=`<circle data-t="${esc(tf(p,s))}" cx="${X(p[0])}" cy="${Y(p[1])}" r="8" fill="transparent"/>`)});return svg(w,h,o,S.map(s=>s.n).join(' and '))}
+  S.forEach(s=>{if(s.r)o+=`<path d="M${[...s.r.map(r=>[r[0],r[2]]),...s.r.map(r=>[r[0],r[1]]).reverse()].map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}Z" fill="${s.c}" fill-opacity=".2"/>`;
+    o+=`<path d="M${s.p.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="${s.c}" stroke-width="2"/>`});
+  if(cur)o+=`<line class="cur" data-a="${x0}" data-b="${x1}" data-w="${w}" y1="6" y2="${h-26}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+  S.forEach(s=>s.p.forEach(p=>o+=`<circle data-t="${esc(tf(p,s))}" cx="${X(p[0])}" cy="${Y(p[1])}" r="8" fill="transparent"/>`));return svg(w,h,o,S.map(s=>s.n).join(' and '))}
 function hbars(rows,{lo,hi}){const w=W(),nar=w<560,lw=nar?0:275,rh=nar?46:34,h=rows.length*rh+4,pl=lo<0?20:1,X=v=>lw+pl+(v-lo)/(hi-lo||1)*(w-lw-pl-80);let o='';
   rows.forEach((r,i)=>{const y=i*rh+(nar?20:5),z=X(0);o+=nar?`<text class="v" x="0" y="${y-5}">${esc(r.k)}</text>`:`<text class="v" x="0" y="${y+15}">${esc(r.k)}</text>`;
     r.b.forEach(b=>{const x=X(b.v),l=Math.min(x,z),ww=Math.max(1,Math.abs(x-z));o+=`<rect data-t="${esc(b.t)}" x="${l}" y="${y}" width="${ww}" height="20" rx="3" fill="${b.c}"/>`});
     if(r.e)o+=`<text class="v" x="${Math.max(X(Math.max(...r.b.map(b=>b.v))),z)+6}" y="${y+15}">${r.e}</text>`});
-  o+=`<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${h}" stroke="#8b98a3"/>`;return svg(w,h,o,rows.map(r=>r.k).join(', '))}
+  o+=`<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${h}" stroke="var(--mut)"/>`;return svg(w,h,o,rows.map(r=>r.k).join(', '))}
 function heat(o){const w=W(),h=330,{ps,qs,g,best}=o,cw=(w-62)/ps.length,ch=(h-46)/qs.length,all=g.flat().map(r=>r.profit),a=Math.min(...all),b=Math.max(...all);let s='';
-  const col=t=>{const i=[205,226,251],k=[13,54,107];return`rgb(${i.map((x,j)=>Math.round(x+(k[j]-x)*t))})`};
+  const col=t=>{const[i,k]=heatCol();return`rgb(${i.map((x,j)=>Math.round(x+(k[j]-x)*t))})`};
   g.forEach((c,i)=>c.forEach((r,j)=>s+=`<rect data-t="${esc(`RM${r.price.toFixed(2)}, ${num(r.q)} pcs\nProfit ${rm(r.profit)}\nLoss risk ${pc(r.loss)}`)}" x="${54+i*cw}" y="${h-46-(j+1)*ch+8}" width="${cw+.3}" height="${ch+.3}" fill="${col((r.profit-a)/(b-a||1))}"/>`));
   ps.forEach((p,i)=>{if(i%(w<500?6:4)==0)s+=`<text x="${54+(i+.5)*cw}" y="${h-20}" text-anchor="middle">${p.toFixed(0)}</text>`});qs.forEach((q,j)=>{if(j%6==0)s+=`<text x="48" y="${h-46-(j+.5)*ch+12}" text-anchor="end">${short(q)}</text>`});
   s+=`<text x="${w-8}" y="${h-3}" text-anchor="end">Selling price (RM); quantity on the left</text>`;
@@ -168,33 +186,154 @@ function heat(o){const w=W(),h=330,{ps,qs,g,best}=o,cw=(w-62)/ps.length,ch=(h-46
 
 /* ---------- views ---------- */
 const V={
-Overview(){const r=R;return kpi([['Expected profit',rm(r.profit)],['Chance of a loss',pc(r.loss)],['Bad case (worst 5%)',rm(r.var5),'profit at or below this'],['Return on cost',pc(r.roi)]])+fig('Profit across 5,000 simulated futures',hist(r),key('var(--blue)','Profit')+(r.loss?key('var(--red)','Loss'):''))+kpi([['Chance of selling out',pc(r.so)],['Demand served',pc(r.fr)],['Missed sales',num(r.lost)+' pcs'],['Left over',num(r.left)+' pcs'],['Goods arrive','Day '+num(r.arrive)],['Selling time',num(r.days)+' days']])},
-Forecast(){const d=P.d,c=curve(P,P.price),wk=[];for(let i=0;i+7<=c.length;i+=7)wk.push([START+(i+6)*DAY,c.slice(i,i+7).reduce((a,b)=>a+b)]);
-  const past=d.w.map((x,i)=>[START-DAY-(51-i)*7*DAY,x]),pr=Array.from({length:25},(_,i)=>P.price*(.7+i*.7/24)),dm=pr.map(x=>[x,curve(P,x).reduce((a,b)=>a+b)]);
-  return kpi([['Model chosen',d.champ=='ml'?'Gradient boosting':'Poisson GLM'],['Forecast error',pc(Math.min(d.ml,d.glm)),'daily, last 90 days held out'],['Simple average error',pc(d.nv),'same 90 days'],['Price elasticity','\u2212'+d.el.toFixed(2),'% demand change per 1% price rise']])+fig('Weekly sales, past and forecast',lines([{n:'Past sales',c:'#7a8792',p:past},{n:'Forecast',c:'var(--blue)',p:wk}],day,(p,s)=>`${s.n}, week to ${day(p[0])}\n${num(p[1])} pcs`),key('#7a8792','Past sales')+key('var(--blue)',`Forecast at RM${P.price}`))+fig('Total demand in the selling window at each price',lines([{n:'Demand',c:'var(--blue)',p:dm}],v=>'RM'+v.toFixed(0),p=>`RM${p[0].toFixed(2)}\n${num(p[1])} pcs`,230))},
-Optimizer(){const b=OPT&&OPT.best;return`<div class="row"><label>Highest loss risk I accept (%)<input type="number" id="lim" min="0" max="50" value="${LIM}"></label><button class="go" id="run">Find the best plan</button></div>`+(!OPT?'<p class="note">Tests about 650 combinations of price and quantity against 1,500 futures each, then picks the most profitable one within your risk limit.</p>':(OPT.done?(b?kpi([['Order',num(b.q)+' pcs',(b.q>=P.qty?'+':'')+num(b.q-P.qty)+' vs your plan'],['Sell at','RM'+b.price.toFixed(2),'now RM'+P.price.toFixed(2)],['Expected profit',rm(b.profit),sg(b.profit-R.profit)+' vs your plan'],['Chance of a loss',pc(b.loss)]])+'<p><button id="use">Use this plan</button></p>':'<p>No plan meets this risk limit. Raise the limit or lower the costs, then run it again.</p>'):`<p class="note">Testing prices: ${OPT.g.length} of ${OPT.ps.length}</p>`)+(OPT.g.length?fig('Expected profit for each price and quantity',heat(OPT),key('#cde2fb','Lower')+key('#0d366b','Higher')+(b?key('var(--org)','Best plan'):'')):''))},
+Forecast(){const d=P.d,c=curve(P,P.price),wk=[];for(let i=0;i+7<=c.length;i+=7)wk.push([(d.start||START)+(i+6)*DAY,c.slice(i,i+7).reduce((a,b)=>a+b)]);
+  const past=d.w.map((x,i)=>[(d.start||START)-DAY-(d.w.length-1-i)*7*DAY,x]),pr=Array.from({length:25},(_,i)=>P.price*(.7+i*.7/24)),dm=pr.map(x=>[x,curve(P,x).reduce((a,b)=>a+b)]);
+  return kpi([['Model chosen',d.champ=='ml'?'Gradient boosting':'Poisson GLM'],['Forecast error',pc(Math.min(d.ml,d.glm)),`daily, last ${d.hd||90} days held out`],['Simple average error',pc(d.nv),`same ${d.hd||90} days`],['Price elasticity','\u2212'+d.el.toFixed(2),'% demand change per 1% price rise']])+fig('Weekly sales, past and forecast',lines([{n:'Past sales',c:'#7a8792',p:past},{n:'Forecast',c:'var(--blue)',p:wk,r:wk.map(([x,y])=>[x,y*Math.exp(-1.645*P.unc),y*Math.exp(1.645*P.unc)])}],day,(p,s)=>`${s.n}, week to ${day(p[0])}\n${num(p[1])} pcs`),key('#7a8792','Past sales')+key('var(--blue)',`Forecast at RM${P.price}, shaded 90% range`))+fig('Total demand in the selling window at each price',lines([{n:'Demand',c:'var(--blue)',p:dm}],v=>'RM'+v.toFixed(0),p=>`RM${p[0].toFixed(2)}\n${num(p[1])} pcs`,230))},
+Optimizer(){const b=OPT&&OPT.best;return`<div class="row"><label>Highest loss risk I accept (%)<input type="number" id="lim" min="0" max="50" value="${LIM}"></label><button class="go" id="run">Find the best plan</button></div>`+(!OPT?'<p class="note">Tests about 650 combinations of price and quantity against 1,500 futures each, then picks the most profitable one within your risk limit.</p>':(OPT.done?(b?kpi([['Order',num(b.q)+' pcs',(b.q>=P.qty?'+':'')+num(b.q-P.qty)+' vs your plan'],['Sell at','RM'+b.price.toFixed(2),'now RM'+P.price.toFixed(2)],['Expected profit',rm(b.profit),sg(b.profit-R.profit)+' vs your plan'],['Chance of a loss',pc(b.loss)]])+'<p><button id="use">Use this plan</button></p>':'<p>No plan meets this risk limit. Raise the limit or lower the costs, then run it again.</p>'):`<p class="note">Testing prices: ${OPT.g.length} of ${OPT.ps.length}</p>`)+(OPT.g.length?fig('Expected profit for each price and quantity',heat(OPT),key(css(heatCol()[0]),'Lower')+key(css(heatCol()[1]),'Higher')+(b?key('var(--org)','Best plan'):'')):''))},
 'What-if'(){const C={delay:CUS.delay,shock:CUS.shock/100,cshock:CUS.cshock/100,fill:CUS.fill/100},rs=[...SCEN,['Your scenario',C]].map(([k,c])=>({k,...sim({...P,...c},3000)})),b=rs[0].profit,v=rs.map(r=>r.profit);
   return`<div class="row" id="cus">${[['delay','Extra delay (days)',0,120],['shock','Demand change (%)',-90,300],['cshock','Cost change (%)',-50,300],['fill','Supplier delivers (%)',10,100]].map(([k,l,a,z])=>`<label>${l}<input type="number" name="${k}" min="${a}" max="${z}" value="${CUS[k]}"></label>`).join('')}</div>`+fig('Expected profit in each scenario',hbars(rs.map((r,i)=>({k:r.k,e:i?sg(r.profit-b):rm(b),b:[{v:r.profit,c:r.profit<b-1?'var(--red)':'var(--blue)',t:`${r.k}\nProfit ${rm(r.profit)}\nLoss risk ${pc(r.loss)}`}]})),{lo:Math.min(0,...v),hi:Math.max(0,...v)}),key('var(--blue)','Same or better than base')+key('var(--red)','Worse than base'))+`<div class="scroll"><table><tr><th>Scenario</th><th>Profit</th><th>Loss risk</th><th>Bad case</th><th>Left over</th><th>Missed sales</th></tr>${rs.map(r=>`<tr><td>${r.k}</td><td>${rm(r.profit)}</td><td>${pc(r.loss)}</td><td>${rm(r.var5)}</td><td>${num(r.left)}</td><td>${num(r.lost)}</td></tr>`).join('')}</table></div>`},
 Sensitivity(){const s=sens(P),v=s.flatMap(r=>[r.lo,r.hi]);return fig('Change in expected profit when each input moves 20%',hbars(s.map(r=>({k:r.k,b:[{v:r.lo,c:'var(--org)',t:`${r.k} \u221220%\n${sg(r.lo)}`},{v:r.hi,c:'var(--blue)',t:`${r.k} +20%\n${sg(r.hi)}`}].sort((a,b)=>Math.abs(b.v)-Math.abs(a.v))})),{lo:Math.min(0,...v),hi:Math.max(0,...v)}),key('var(--org)','Input 20% lower')+key('var(--blue)','Input 20% higher'))+`<div class="scroll"><table><tr><th>Input</th><th>20% lower</th><th>20% higher</th></tr>${s.map(r=>`<tr><td>${r.k}</td><td>${sg(r.lo)}</td><td>${sg(r.hi)}</td></tr>`).join('')}</table></div>`},
 Restocking(){const r=replen(P,SL/100,OC);return`<div class="row"><label>Service level (%)<input type="number" id="sl" min="80" max="99.5" step="0.5" value="${SL}"></label><label>Cost per order (RM)<input type="number" id="oc" min="1" value="${OC}"></label></div>`+kpi([['Reorder when stock hits',num(r.rop)+' pcs'],['Order each time',num(r.eoq)+' pcs','economic order quantity'],['Safety stock',num(r.ss)+' pcs'],['Orders per year',r.per.toFixed(1)]])+`<p class="note">For products you keep in stock all year. Uses average demand of ${r.d.toFixed(1)} pcs a day and an effective shipping time of ${r.L.toFixed(1)} days.</p>`}};
-let T='Overview';const tl=$('[role=tablist]'),names=Object.keys(V);
+// ---------- advanced tools ----------
+const planOf=d=>({d,qty:d.qty,price:d.price,cost:d.cost,lead:d.lead,vari:7,window:150,freight:d.freight,salv:d.salv,hold:.25,unc:d.unc,fx:0,fill:1,delay:0,shock:0,cshock:0});
+const tick=()=>new Promise(r=>setTimeout(r));
+const half=f=>{WF=innerWidth>=1100?.5:1;const o=f();WF=1;return o};
+function trace(p,i,N,cv,fill){const H=p.window,[u0,z1,z2]=N.s[i],v=p.vari,m=.3,dl=v>0?(u0<m?v*Math.sqrt(u0*m):v*(1-Math.sqrt((1-u0)*(1-m)))):0,a=Math.round(p.lead+p.delay+dl),mk=Math.exp(p.unc*z1-p.unc**2/2),land=p.cost*(1+p.cshock)*Math.exp(p.fx*z2-p.fx**2/2)+p.freight,rec=Math.floor(p.qty*fill);
+  let left=rec,cash=-rec*land,sold=0,lost=0;const t={a,rec,land,stock:[],cash:[],sold:[],lost:[]};
+  for(let h=0;h<H;h++){if(h>=a){const q=poisson(cv[h]*mk,N.u[i*H+h],N.z[i*H+h]),s=Math.min(q,left);left-=s;sold+=s;lost+=q-s;cash+=s*p.price-left*land*p.hold/365}t.stock.push(h>=a?left:0);t.cash.push(cash);t.sold.push(sold);t.lost.push(lost)}
+  t.profit=cash+left*p.salv;t.pay=t.cash.findIndex(c=>c>=0);return t}
+function paths(p,n=500){const N=noise(n,p.window),cv=curve(p,p.price),fr=p.fill<1?rng(11):0,T=[];
+  for(let i=0;i<n;i++){let fill=1;if(fr){const g=gamma(20*p.fill,fr);fill=g/(g+gamma(20-20*p.fill,fr))}T.push(trace(p,i,N,cv,fill))}
+  const q=k=>Array.from({length:p.window},(_,h)=>{const s=Float64Array.from(T,t=>t[k][h]).sort();return[h,s[Math.floor(n*.05)],s[Math.floor(n*.95)],s[n>>1]]}),pay=T.map(t=>t.pay<0?1e9:t.pay).sort((a,b)=>a-b);
+  return{T,stock:q('stock'),cash:q('cash'),pay:pay[n>>1],paid:pay.filter(x=>x<1e9).length/n}}
+let WAY,RUN=0,DAYN=0,timer=0;
+function scene(){const t=WAY.T[RUN],H=P.window,d=DAYN=Math.min(H-1,Math.max(0,DAYN)),w=Math.max(300,$('#scene').clientWidth),sm=w<560,h=sm?168:176,xs=sm?34:70,xw=w*(sm?.52:.56),xc=w-(sm?34:80),f=Math.min(1,d/Math.max(t.a,1)),bx=xs+34+(xw-xs-118)*f,st=t.stock[d],y=104,day1=d?t.sold[d]-t.sold[d-1]:0;
+  const lv=62*st/Math.max(t.rec,1),box=(x,c)=>`<rect x="${x}" y="-19" width="11" height="9" fill="${c}"/>`;
+  $('#scene').innerHTML=svg(w,h,`<path d="M${xs+24} ${y}H${xw-46}" stroke="var(--bd)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M${xs+24} ${y}H${bx}" stroke="var(--blue)" stroke-width="2"/>
+<path d="M${xs-22} ${y+16}v-34l15 10v-10l15 10v-22h14v46z" fill="var(--bd)"/><text x="${xs}" y="${y+36}" text-anchor="middle">Supplier</text>
+${f<1?`<g transform="translate(${bx} ${y+8})"><path d="M-26 -9H28L20 6H-18Z" fill="var(--ink)"/>${box(-18,'var(--org)')}${box(-6,'var(--blue)')}${box(6,'var(--org)')}</g>`:''}
+<path d="M${xw-42} ${y+16}v-58l42 -20l42 20v58z" fill="var(--fld)" stroke="var(--mut)" stroke-width="2"/><rect x="${xw-36}" y="${y+12-lv*.82}" width="72" height="${lv*.82}" fill="var(--blue)"/><text x="${xw}" y="${y+36}" text-anchor="middle">Warehouse</text><text class="b" x="${xw}" y="${y+56}" text-anchor="middle">${num(st)} pcs</text>
+<path d="M${xw+48} ${y}H${xc-30}" stroke="${day1>0?'var(--grn)':'var(--bd)'}" stroke-width="3" stroke-dasharray="10 8" stroke-dashoffset="${-d*7}"/>
+<path d="M${xc-22} ${y+16}v-30h44v30z" fill="var(--fld)" stroke="var(--mut)" stroke-width="2"/><path d="M${xc-27} ${y-14}l6 -16h42l6 16z" fill="var(--grn)"/><text x="${xc}" y="${y+36}" text-anchor="middle">Customers</text><text class="b" x="${xc}" y="${y+56}" text-anchor="middle">${num(t.sold[d])}${sm?'':' sold'}</text>
+<text class="b" x="0" y="18">Day ${d}</text><text x="${sm?62:70}" y="18">${d<t.a?`At sea, arrives day ${t.a}`:st>0?`Selling ${num(day1)} a day`:`Sold out, ${num(t.lost[d])} sales missed`}</text><text class="b" x="${w}" y="18" text-anchor="end">${rm(t.cash[d])}</text><text x="${w}" y="34" text-anchor="end">cash position</text>`,`Day ${d}: ${num(st)} in stock, ${num(t.sold[d])} sold, cash ${rm(t.cash[d])}`);
+  document.querySelectorAll('.cur').forEach(l=>{const x=46+(d-l.dataset.a)/(l.dataset.b-l.dataset.a)*(l.dataset.w-62);l.setAttribute('x1',x);l.setAttribute('x2',x)});$('#dy').value=d}
+function stop(){clearInterval(timer);timer=0;if($('#pl'))$('#pl').textContent='Play'}
+const heatCol=()=>document.documentElement.dataset.th?[[205,226,251],[13,54,107]]:[[25,46,68],[142,190,246]],css=c=>`rgb(${c})`;
+function scatter(o){const w=W(),h=330,a=o.g.flat(),xs=a.map(r=>r.var5),ys=a.map(r=>r.profit),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),X=v=>54+(v-x0)/(x1-x0||1)*(w-74),Y=v=>h-44-(v-y0)/(y1-y0||1)*(h-62);let s='',top=-1e99;
+  ticks(y0,y1,4).forEach(t=>s+=`<line x1="54" x2="${w-10}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="48" y="${Y(t)+4}" text-anchor="end">${short(t)}</text>`);ticks(x0,x1,w<500?3:5).forEach(t=>s+=`<text x="${X(t)}" y="${h-26}" text-anchor="middle">${short(t)}</text>`);
+  const dot=(r,c,z,e='')=>`<circle data-t="${esc(`${num(r.q)} pcs at RM${r.price.toFixed(2)}\nProfit ${rm(r.profit)}\nBad case ${rm(r.var5)}`)}" cx="${X(r.var5)}" cy="${Y(r.profit)}" r="${z}" fill="${c}" ${e}/>`;
+  const fr=[...a].sort((p,q)=>q.var5-p.var5).filter(r=>r.profit>top&&(top=r.profit,true));
+  s+=a.map(r=>dot(r,'var(--mut)',3,'fill-opacity=".4"')).join('')+`<path d="M${fr.map(r=>X(r.var5)+' '+Y(r.profit)).join('L')}" fill="none" stroke="var(--blue)" stroke-width="2"/>`+fr.map(r=>dot(r,'var(--blue)',4.5)).join('');
+  if(o.best)s+=dot(o.best,'var(--org)',8,'stroke="#fff" stroke-width="2.5"');return svg(w,h,s+`<text x="${w-10}" y="${h-6}" text-anchor="end">Bad case profit, worst 5% (RM)</text>`,'Expected profit against bad case profit for every plan')}
+function stress(){const ds=[0,10,20,30,45,60],ss=[-.4,-.3,-.2,-.1,0,.1,.2,.3],w=W(),l=70,cw=(w-l)/ss.length,rh=36,g=ds.map(d=>ss.map(s=>sim({...P,delay:d,shock:s},700))),b=g[0][4].profit,m=Math.max(...g.flat().map(r=>Math.abs(r.profit-b)),1);let o='';
+  ss.forEach((s,i)=>o+=`<text x="${l+(i+.5)*cw}" y="14" text-anchor="middle">${s>0?'+':s<0?'\u2212':''}${Math.abs(Math.round(s*100))}%</text>`);
+  g.forEach((r,j)=>{o+=`<text x="0" y="${24+j*rh+21}">${ds[j]?'+'+ds[j]+' days':'On time'}</text>`;r.forEach((c,i)=>{const x=c.profit-b;o+=`<g data-t="${esc(`${ds[j]} days late, demand ${Math.round(ss[i]*100)}%\nProfit ${rm(c.profit)} (${sg(x)})\nLoss risk ${pc(c.loss)}`)}"><rect x="${l+i*cw+1}" y="${22+j*rh}" width="${cw-2}" height="${rh-2}" rx="3" fill="${x<0?'var(--red)':'var(--blue)'}" fill-opacity="${.07+.5*Math.abs(x)/m}"/><text class="v" x="${l+(i+.5)*cw}" y="${24+j*rh+21}" text-anchor="middle">${short(c.profit)}</text></g>`})});return svg(w,22+ds.length*rh,o,'Expected profit by shipping delay and demand change')}
+
+// budget planner: one plan per product, best total profit within the budget (knapsack)
+let PF=null,BUD=0,PLIM=10;
+const grid=(p,np,nq,n)=>{const qs=[...new Set(Array.from({length:nq},(_,i)=>Math.max(1,Math.round(p.qty*(.2+1.5*i/(nq-1))))))];return Array.from({length:np},(_,i)=>()=>simMany(p,qs,+(p.price*(.8+.4*i/(np-1))).toFixed(2),n).map(({s,...r})=>r))};
+async function portfolio(){PLIM=Math.min(50,Math.max(0,+$('#pr').value||0));BUD=Math.max(0,+$('#bud').value||0);const id=++busy;PF={c:[],n:0,done:false};
+  for(const d of D){const p=d===P.d?P:planOf(d),all=[];for(const f of grid(p,11,13,600)){all.push(...f());await tick();if(id!==busy){if(PF&&!PF.done)PF=null;return}}
+    PF.c.push({d,p,now:sim(p,2000),o:all.filter(r=>r.loss<=PLIM/100&&r.profit>0).map(r=>({...r,cap:r.q*(p.cost+p.freight)}))});PF.n++;if(T==='Portfolio')draw()}
+  PF.done=true;if(T==='Portfolio')draw()}
+function allocate(c,budget){const J=200,mx=Math.max(budget,1.2*c.reduce((a,x)=>a+Math.max(0,...x.o.map(o=>o.cap)),0),1),sz=mx/J;let best=new Float64Array(J+1);const pick=[];
+  c.forEach(x=>{const nb=best.slice(),ch=Array(J+1).fill(null);x.o.forEach(o=>{const k=Math.ceil(o.cap/sz);for(let j=k;j<=J;j++){const v=best[j-k]+o.profit;if(v>nb[j]){nb[j]=v;ch[j]={o,k}}}});pick.push(ch);best=nb});
+  let j=Math.min(J,Math.floor(budget/sz+1e-9));const out=[];for(let i=c.length-1;i>=0;i--){const h=pick[i][j];out[i]=h?h.o:null;if(h)j-=h.k}
+  return{out,line:Array.from(best,(v,i)=>[i*sz,v])}}
+
+// question box
+const LOG=[['a','Ask about profit, risk, delays, demand, cost, price, quantity, the best plan or restocking. I run the simulation and answer with the result.']];
+const WORDS=[/jean|denim|জিন্স/,/shirt|শার্ট/,/jacket|জ্যাকেট/,/sneaker|shoe|juta|স্নিকার|জুতা/];
+function answer(raw){const q=raw.toLowerCase().replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/(\d),(?=\d{3})/g,'$1');let d=P.d;WORDS.forEach((r,i)=>{if(r.test(q))d=D[i]});D.slice(4).forEach(x=>{if(q.includes(x.name.toLowerCase()))d=x});
+  const p=d===P.d?P:planOf(d),b=sim(p,3000),nm=d.name,down=/down|drop|lower|less|fall|decrease|cheaper|\bkom|কম/,ch={},say=[];
+  if(/which product|compare|kon product|কোন/.test(q)){const a=D.map(x=>[x,sim(x===P.d?P:planOf(x),2000)]).sort((x,y)=>y[1].roi-x[1].roi);return'Ranked by return on cost:\n'+a.map(([x,r],i)=>`${i+1}. ${x.name}: ${pc(r.roi)} return, ${rm(r.profit)} profit`).join('\n')}
+  if(/reorder|restock|safety|রিঅর্ডার/.test(q)){const r=replen(p,.95,500);return`${nm}: reorder when stock falls to ${num(r.rop)} pcs, and order ${num(r.eoq)} pcs each time. That keeps ${num(r.ss)} pcs of safety stock for a 95% service level.`}
+  if(/best|optimi|recommend|how many|shera|bhalo|koto pcs|ভালো|সেরা|কত পিস/.test(q)){let z=null;grid(p,11,13,600).forEach(f=>f().forEach(r=>{if(r.loss<=.1&&(!z||r.profit>z.profit))z=r}));if(!z)return`No ${nm} plan keeps the loss risk under 10% at these costs.`;const r=sim({...p,qty:z.q,price:z.price},3000);return`${nm}: order about ${num(z.q)} pcs and sell at RM${z.price.toFixed(2)}. Expected profit is ${rm(r.profit)}, ${sg(r.profit-b.profit)} against the current plan, with a ${pc(r.loss)} chance of a loss. The Optimizer tab searches a finer grid.`}
+  q.split(/,| and | ar | with | এবং | আর /).forEach(c=>{const pct=c.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)/),day=c.match(/(\d+)\s*-?\s*(?:day|din|দিন)/),u=c.match(/(\d+)\s*(?:pcs|pieces|units|পিস)/),s=down.test(c)?-1:1;
+    if(/delay|late|deri|দেরি/.test(c)){ch.delay=Math.min(200,day?+day[1]:15);say.push(`shipping ${ch.delay} days late`)}
+    else if(pct&&/cost|khoroch|খরচ|purchase/.test(c)){ch.cshock=s*Math.min(95,+pct[1])/100;say.push(`purchase cost ${pct[1]}% ${s<0?'lower':'higher'}`)}
+    else if(pct&&/demand|sales|chahida|চাহিদা/.test(c)){ch.shock=s*Math.min(95,+pct[1])/100;say.push(`demand ${pct[1]}% ${s<0?'lower':'higher'}`)}
+    else if(pct&&/price|\bdam\b|দাম/.test(c)){ch.price=p.price*(1+s*Math.min(90,+pct[1])/100);say.push(`a price of RM${ch.price.toFixed(2)}`)}
+    else if(u){ch.qty=Math.max(1,+u[1]);say.push(`${num(ch.qty)} pcs`)}
+    else if(/price|\bdam\b|দাম|\brm/.test(c)){const x=c.match(/\d+(?:\.\d+)?/);if(x&&+x[0]>0){ch.price=+x[0];say.push(`a price of RM${x[0]}`)}}});
+  if(say.length){const r=sim({...p,...ch},3000),x=r.profit-b.profit;return`${nm} with ${say.join(' and ')}: expected profit ${x<0?'falls':'rises'} from ${rm(b.profit)} to ${rm(r.profit)} (${sg(x)}).\nChance of a loss is ${pc(r.loss)}, bad case profit ${rm(r.var5)}, and ${num(r.left)} pcs are left over.`}
+  if(/profit|risk|loss|lose|labh|lav|khoti|লাভ|ক্ষতি|ঝুঁকি/.test(q))return`${nm}: ${num(p.qty)} pcs at RM${p.price} gives ${rm(b.profit)} expected profit and a ${pc(b.loss)} chance of a loss. In the worst 5% of futures profit is ${rm(b.var5)} or less.`;
+  return'I did not understand that one. Try a question like the examples below the box.'}
+
+// train a demand model on uploaded sales (Poisson GLM by iteratively reweighted least squares)
+let UP='';
+function glm(X,y,al=1e-4){const k=X[0].length,n=y.length;let b=Array(k).fill(0);b[0]=Math.log(y.reduce((a,c)=>a+c)/n+1e-9);
+  for(let it=0;it<40;it++){const M=Array.from({length:k},()=>Array(k+1).fill(0));for(let i=0;i<n;i++){const x=X[i];let e=0;for(let a=0;a<k;a++)e+=x[a]*b[a];e=Math.max(-12,Math.min(12,e));const mu=Math.exp(e),z=e+(y[i]-mu)/mu;for(let a=0;a<k;a++)if(x[a]){const t=mu*x[a]/n;for(let c=0;c<k;c++)M[a][c]+=t*x[c];M[a][k]+=t*z}}
+    for(let a=1;a<k;a++)M[a][a]+=al;for(let a=0;a<k;a++){let q=a;for(let r=a+1;r<k;r++)if(Math.abs(M[r][a])>Math.abs(M[q][a]))q=r;[M[a],M[q]]=[M[q],M[a]];for(let r=0;r<k;r++)if(r!==a){const f=M[r][a]/M[a][a];if(f)for(let c=a;c<=k;c++)M[r][c]-=f*M[a][c]}}
+    const nb=M.map((r,a)=>r[k]/r[a]),d=Math.max(...nb.map((v,a)=>Math.abs(v-b[a])));b=nb;if(d<1e-8)break}return b}
+function learn(rows,name){rows.sort((a,b)=>a.t-b.t);const n=rows.length;if(n<120)throw Error(`${name} has ${n} days of sales. At least 120 are needed.`);
+  const ps=rows.map(r=>r.p).sort((a,b)=>a-b),ref=n%2?ps[n>>1]:(ps[n/2-1]+ps[n/2])/2,t0=rows[0].t,flat=ps[0]===ps[n-1];
+  const ft=(t,p,pr)=>{const d=new Date(t),x=[1,Math.log(p/ref),pr,(t-t0)/DAY/365],m=d.getUTCMonth(),w=(d.getUTCDay()+6)%7;for(let i=1;i<12;i++)x.push(+(m===i));for(let i=1;i<7;i++)x.push(+(w===i));return x},pred=(b,x)=>Math.exp(x.reduce((a,v,i)=>a+v*b[i],0));
+  const X=rows.map(r=>ft(r.t,r.p,r.pr)),y=rows.map(r=>r.u);if(y.every(v=>!v))throw Error(name+' has no sales.');
+  const hd=Math.min(90,Math.floor(n/4)),c=n-hd,bb=glm(X.slice(0,c),y.slice(0,c)),yt=y.slice(c),pt=X.slice(c).map(x=>pred(bb,x)),nv=y.slice(c-28,c).reduce((a,v)=>a+v)/28,sm=Math.max(yt.reduce((a,v)=>a+v),1),er=f=>yt.reduce((a,v,i)=>a+Math.abs(v-f(i)),0)/sm;
+  let e2=0,bl=0;for(let i=0;i+30<=hd;i+=30){const s=z=>z.slice(i,i+30).reduce((a,v)=>a+v)+1e-9;e2+=Math.log(s(yt)/s(pt))**2;bl++}
+  const b=glm(X,y),last=rows[n-1].t,base=Array.from({length:240},(_,i)=>pred(b,ft(last+(i+1)*DAY,ref,0))),wk=Array(Math.min(52,Math.floor(((last-t0)/DAY+1)/7))).fill(0);
+  rows.forEach(r=>{const k=wk.length-1-Math.floor((last-r.t)/DAY/7);if(k>=0)wk[k]+=r.u});
+  const lead=30,avg=base.slice(0,150).reduce((a,v)=>a+v)/150;return{sku:'UP-'+name,name,up:1,flat,qty:Math.max(10,Math.round(avg*108/10)*10),cost:+(ref*.5).toFixed(2),price:ref,lead,freight:0,salv:+(ref*.25).toFixed(2),el:flat?1.5:Math.max(.05,-b[1]),unc:Math.min(.6,Math.max(.1,Math.sqrt(e2/bl)*1.5)),champ:'glm',ml:9,glm:er(i=>pt[i]),nv:er(()=>nv),hd,start:last+DAY,b:base,w:wk,days:n}}
+function csv(txt){const L=txt.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim()),sp=l=>(l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').trim()),H=sp(L[0]||'').map(x=>x.toLowerCase().replace(/ /g,'_')),I=k=>H.indexOf(k),miss=['date','units_sold','price'].filter(k=>I(k)<0);
+  if(miss.length)throw Error('Missing column: '+miss.join(', ')+'. The file needs date, units_sold and price.');const G={};let bad=0;
+  L.slice(1).forEach(l=>{const c=sp(l),s=c[I('date')]||'',m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/),t=m?Date.UTC(m[1],m[2]-1,m[3]):NaN,u=parseFloat(c[I('units_sold')]),p=parseFloat(c[I('price')]);if(!isFinite(t)||!(u>=0)||!(p>0))return bad++;
+    const k=I('sku')>=0&&c[I('sku')]||'My product',g=G[k]=G[k]||{},o=g[t];if(o){o.p=(o.p*o.n+p)/(o.n+1);o.n++;o.u+=u}else g[t]={t,u,p,n:1,pr:I('promo')>=0?+(+c[I('promo')]>0):0}});
+  if(bad>.05*(L.length-1))throw Error(`${bad} rows have a wrong date, units or price. Dates must look like 2026-03-31.`);return Object.entries(G).slice(0,6).map(([k,g])=>[k,Object.values(g)])}
+function addData(txt){try{const a=csv(txt).map(([k,r])=>learn(r,k));a.forEach(d=>{const i=D.findIndex(x=>x.sku===d.sku);i<0?D.push(d):D[i]=d});PF=null;opts();E.sku.value=D.indexOf(D.find(x=>x.sku===a[0].sku));UP='';T='Your data';defaults()}catch(e){UP=e.message;draw()}}
+function sample(){const r=rng(99),d=D[0];let s='date,sku,units_sold,price,promo\n';for(let i=0;i<540;i++){const t=Date.UTC(2025,6,13)+i*DAY,x=new Date(t),pr=+(r()<.06),p=pr?28:[30,32.5,35,35,35,38][Math.floor(r()*6)],l=60*[.9,.85,1.25,1.15,.95,.95,.9,.95,1,1,1.3,1.4][x.getUTCMonth()]*[1.25,.85,.85,.9,.95,1.1,1.3][x.getUTCDay()]*(p/35)**-1.9*(pr?1.3:1);s+=`${x.toISOString().slice(0,10)},Canvas Backpack,${poisson(l,r(),ndtri(r()))},${p},${pr}\n`}return s}
+function dl(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
+
+let SV=[];const wf0=V['What-if'],op0=V.Optimizer;
+Object.assign(V,{
+Overview(){const r=R;WAY=paths(P);const t=WAY.T[RUN];if(!DAYN)DAYN=Math.min(P.window-1,t.a+25);const cap=P.qty*(P.cost+P.freight),run=(k,c)=>({n:'This future',c:'var(--org)',p:t[k].map((v,i)=>[i,v])}),mid=(k)=>({n:'Typical',c:'var(--blue)',p:WAY[k].map(a=>[a[0],a[3]]),r:WAY[k]}),dx=v=>'Day '+Math.round(v),lg=key('var(--blue)','Typical, shaded 90% range')+key('var(--org)','This future');
+  return kpi([['Expected profit',rm(r.profit)],['Chance of a loss',pc(r.loss)],['Bad case (worst 5%)',rm(r.var5),'profit at or below this'],['Return on cost',pc(r.roi)],['Money back by',WAY.pay<1e9?'Day '+WAY.pay:'Not in season',WAY.pay<1e9?'in a typical future':'before clearance sales'],['Cash tied up',rm(cap),'paid on day 0']])
+  +fig(`Replay one possible future <span class="note" style="font-weight:400">(number ${RUN+1} of 500, ends at ${rm(t.profit)} profit)</span>`,`<div id="scene"></div><div class="row play"><button type="button" class="go" id="pl">Play</button><button type="button" id="nx">Another future</button><label>Day<input type="range" id="dy" min="0" max="${P.window-1}" value="${DAYN}"></label></div>`)
+  +'<div class="two">'+half(()=>fig('Stock in the warehouse',lines([mid('stock'),run('stock')],dx,(p,s)=>`Day ${p[0]}, ${s.n.toLowerCase()}\n${num(p[1])} pcs`,240,1),lg)+fig('Cash position',lines([mid('cash'),run('cash')],dx,(p,s)=>`Day ${p[0]}, ${s.n.toLowerCase()}\n${rm(p[1])}`,240,1),lg))+'</div>'
+  +fig('Profit across 5,000 simulated futures',hist(r),key('var(--blue)','Profit')+(r.loss?key('var(--red)','Loss'):''))+kpi([['Chance of selling out',pc(r.so)],['Demand served',pc(r.fr)],['Missed sales',num(r.lost)+' pcs'],['Left over',num(r.left)+' pcs'],['Goods arrive','Day '+num(r.arrive)],['Selling time',num(r.days)+' days']])},
+Optimizer(){return op0().replace('<button class="go" id="run">',`<label>Goal<select id="obj"><option value="profit">Highest average profit</option><option value="cvar" ${OBJ==='cvar'?'selected':''}>Safest in bad times</option></select></label><button class="go" id="run">`)+(OPT&&OPT.done?fig('Risk against return, one dot per plan',scatter(OPT),key('var(--mut)','All plans')+key('var(--blue)','Best trade-offs')+(OPT.best?key('var(--org)','Best plan'):'')):'')},
+'What-if'(){return fig('Stress map: profit when shipping delay and demand change together',stress(),key('var(--blue)','Better than plan')+key('var(--red)','Worse than plan'))+wf0()},
+Portfolio(){const now=D.map(d=>d===P.d?P:planOf(d)),cap=now.reduce((a,p)=>a+p.qty*(p.cost+p.freight),0);if(!BUD)BUD=Math.round(cap*.75/1e4)*1e4||Math.round(cap);
+  let o=`<div class="row"><label>Total budget (RM)<input type="number" id="bud" min="0" step="10000" value="${BUD}"></label><label>Highest loss risk I accept (%)<input type="number" id="pr" min="0" max="50" value="${PLIM}"></label><button class="go" id="prun">Split the budget</button></div>`;
+  if(!PF)return o+`<p class="note">Chooses a quantity and price for each product so the total profit is as high as possible within one budget. Your current plans need ${rm(cap)}.</p>`;if(!PF.done)return o+`<p class="note">Testing products: ${PF.n} of ${D.length}</p>`;
+  const a=allocate(PF.c,BUD),tp=a.out.reduce((s,x)=>s+(x?x.profit:0),0),tc=a.out.reduce((s,x)=>s+(x?x.cap:0),0),np=PF.c.reduce((s,x)=>s+x.now.profit,0),nc=PF.c.reduce((s,x)=>s+x.p.qty*(x.p.cost+x.p.freight),0);
+  return o+kpi([['Total expected profit',rm(tp),`current plans ${rm(np)}`],['Budget used',rm(tc),`current plans ${rm(nc)}`],['Profit per RM1 spent','RM'+(tp/Math.max(tc,1)).toFixed(2),`current plans RM${(np/nc).toFixed(2)}`]])
+  +`<div class="scroll"><table><tr><th>Product</th><th>Order</th><th>Sell at</th><th>Money needed</th><th>Expected profit</th><th>Loss risk</th><th>Current order</th></tr>${PF.c.map((x,i)=>{const r=a.out[i];return`<tr><td>${esc(x.d.name)}</td>${r?`<td>${num(r.q)}</td><td>RM${r.price.toFixed(2)}</td><td>${rm(r.cap)}</td><td>${rm(r.profit)}</td><td>${pc(r.loss)}</td>`:'<td colspan="5">Do not order at this budget</td>'}<td>${num(x.p.qty)} at RM${x.p.price}</td></tr>`}).join('')}</table></div>`
+  +fig('Best total profit at each budget',lines([{n:'Profit',c:'var(--blue)',p:a.line}],v=>'RM'+short(v),p=>`Budget ${rm(p[0])}\nProfit ${rm(p[1])}`,260))},
+Compare(){return SV.length?`<div class="scroll"><table><tr><th>Plan</th><th>Quantity</th><th>Price</th><th>Profit</th><th>Loss risk</th><th>Bad case</th><th>Return</th><th></th></tr>${SV.map((s,i)=>`<tr><td>${i+1}. ${esc(s.name)}</td><td>${num(s.p.qty)}</td><td>RM${s.p.price}</td><td>${rm(s.r.profit)}</td><td>${pc(s.r.loss)}</td><td>${rm(s.r.var5)}</td><td>${pc(s.r.roi)}</td><td><button data-l="${i}">Load</button> <button data-x="${i}">Remove</button></td></tr>`).join('')}</table></div>`+fig('Expected profit and bad case',hbars(SV.map((s,i)=>({k:`${i+1}. ${s.name}, ${num(s.p.qty)} at RM${s.p.price}`,b:[{v:s.r.profit,c:'var(--blue)',t:`Expected ${rm(s.r.profit)}`},{v:s.r.var5,c:'var(--org)',t:`Bad case ${rm(s.r.var5)}`}].sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)),e:rm(s.r.profit)})),{lo:Math.min(0,...SV.map(s=>s.r.var5)),hi:Math.max(0,...SV.map(s=>s.r.profit))}),key('var(--blue)','Expected')+key('var(--org)','Bad case')):'<p>No saved plans yet. Set up a plan on the left, press Save plan, then change it and save again to see them side by side.</p>'},
+Ask(){return`<div id="log" aria-live="polite">${LOG.map(([k,t])=>`<p class="${k}">${esc(t)}</p>`).join('')}</div><form class="ask" id="af"><input id="aq" aria-label="Your question" placeholder="What if jeans ship 20 days late?" autocomplete="off"><button class="go">Ask</button></form><div class="row">${['What if shipping is 20 days late and demand drops 15%?','Best plan for sneakers?','Which product has the best return?','Jacket price RM150?','T-shirt reorder point?'].map(x=>`<button type="button" data-q="${esc(x)}">${x}</button>`).join('')}</div><p class="note">Understands English, Bangla and Banglish. This demo matches keywords and then runs the simulator. The full application uses Claude.</p>`},
+'Your data'(){const d=P.d;return`<p>Upload your own daily sales. A forecasting model trains here in your browser, and every tab then works with your product.</p><div class="row"><label style="width:260px">Sales file (CSV)<input type="file" id="up" accept=".csv,text/csv"></label><button type="button" class="go" id="smp">Train on a sample file</button><button type="button" id="tpl">Download the sample file</button></div>${UP?`<p class="err" role="alert">${esc(UP)}</p>`:''}`
+  +(d.up?kpi([['Product',esc(d.name)],['Days learned from',num(d.days)],['Forecast error',pc(d.glm),`last ${d.hd} days held out`],['Simple average error',pc(d.nv),`same ${d.hd} days`],['Price elasticity','\u2212'+d.el.toFixed(2),d.flat?'assumed, the price never changed':'learned from your prices']])+`<p>${esc(d.name)} is now selected. Purchase price is set to half the selling price, clearance to a quarter, and shipping to 30 days. Replace them on the left with your real numbers.</p>`:'')
+  +'<p class="note">Columns: date (2026-03-31), units_sold, price. Optional: sku and promo (0 or 1). One row per product per day, at least 120 days, up to 6 products.</p>'}});
+function wire(){const c=(i,f)=>{const e=$(i);if(e)e.onclick=f};
+  if(T==='Overview'){scene();$('#dy').oninput=e=>{stop();DAYN=+e.target.value;scene()};c('#pl',()=>{if(timer)return stop();if(DAYN>=P.window-1)DAYN=0;$('#pl').textContent='Pause';timer=setInterval(()=>{DAYN++;scene();if(DAYN>=P.window-1)stop()},55)});c('#nx',()=>{RUN=(RUN+1)%500;DAYN=0;draw();DAYN=0;$('#pl').click()})}
+  if($('#obj'))$('#obj').onchange=e=>OBJ=e.target.value;c('#prun',portfolio);if($('#bud'))$('#bud').onchange=e=>{BUD=Math.max(0,+e.target.value||0);if(PF&&PF.done)draw()};
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{SV.splice(+b.dataset.x,1);draw()});document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const s=SV[+b.dataset.l];E.sku.value=D.findIndex(d=>d.sku===s.p.d.sku);Object.entries(s.f).forEach(([k,v])=>E[k].value=v);T='Overview';read()});
+  const ask=q=>{if(!q.trim())return;LOG.push(['q',q.trim()],['a',answer(q)]);draw();$('#aq').focus()};if($('#af'))$('#af').onsubmit=e=>{e.preventDefault();ask($('#aq').value)};document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+  if($('#up'))$('#up').onchange=async e=>{if(e.target.files[0])addData(await e.target.files[0].text())};c('#smp',()=>addData(sample()));c('#tpl',()=>dl('sample_sales.csv',sample()))}
+const note=t=>{$('#msg').textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>$('#msg').textContent='',5000)},vals=()=>Object.fromEntries([...F,...G].map(([k])=>[k,E[k].value]));
+$('#save').onclick=()=>{const{s,...r}=R;SV.push({name:P.d.name,p:P,r,f:vals()});note(`Saved as plan ${SV.length}. Open Compare to see saved plans side by side.`);if(T==='Compare')draw()};
+$('#share').onclick=async()=>{if(P.d.up)return note('Plans built on uploaded data cannot be shared by link, because the data stays in your browser.');const u=location.origin+location.pathname+'#'+new URLSearchParams({sku:P.d.sku,...vals()});try{await navigator.clipboard.writeText(u);note('Link copied. It opens this exact plan.')}catch{history.replaceState(null,'',u);note('Copy the link from the address bar. It opens this exact plan.')}};
+$('#rep').onclick=()=>{const q=x=>'"'+String(x).replace(/"/g,'""')+'"',a=[['SupplyTwin report',P.d.name],['Data',P.d.up?'Uploaded sales':'Synthetic sample'],[],['Input','Value'],...[...F,...G].map(([k,l])=>[l,E[k].value]),[],['Result','Value'],['Expected profit (RM)',R.profit.toFixed(0)],['Chance of a loss (%)',(R.loss*100).toFixed(2)],['Bad case profit, worst 5% (RM)',R.var5.toFixed(0)],['Return on cost (%)',(R.roi*100).toFixed(1)],['Chance of selling out (%)',(R.so*100).toFixed(1)],['Missed sales (pcs)',R.lost.toFixed(0)],['Left over (pcs)',R.left.toFixed(0)],[],['Scenario','Expected profit (RM)','Loss risk (%)','Bad case (RM)'],...SCEN.map(([k,c])=>{const r=sim({...P,...c},3000);return[k,r.profit.toFixed(0),(r.loss*100).toFixed(2),r.var5.toFixed(0)]})];dl('supplytwin_report.csv',a.map(r=>r.map(q).join(',')).join('\n'))};
+$('#th').onclick=()=>{const r=document.documentElement,l=!r.dataset.th;l?r.dataset.th='light':delete r.dataset.th;$('#th').textContent=l?'Dark theme':'Light theme';draw()};
+let T='Overview';const tl=$('[role=tablist]'),names=['Overview','Forecast','Optimizer','Portfolio','What-if','Sensitivity','Restocking','Compare','Ask','Your data'];
 tl.innerHTML=names.map(n=>`<button role="tab" data-n="${n}">${n}</button>`).join('');
 const go=n=>{T=n;draw()};
 tl.onclick=e=>e.target.dataset.n&&go(e.target.dataset.n);
 tl.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){go(names[(names.indexOf(T)+d+names.length)%names.length]);tl.querySelector('[aria-selected=true]').focus()}};
-function draw(){
-  $('#say').textContent=`Buy ${num(P.qty)} ${P.d.name.toLowerCase()} units and sell at RM${P.price}: ${R.profit>=0?'expect about '+rm(R.profit)+' profit':'expect to lose about '+rm(-R.profit)}, with ${R.loss<.0005?'almost no':'a '+pc(R.loss)} chance of losing money.`;
+function draw(){stop();
+  $('#say').textContent=`Buy ${num(P.qty)} ${P.d.up?P.d.name:P.d.name.toLowerCase()} units and sell at RM${P.price}: ${R.profit>=0?'expect about '+rm(R.profit)+' profit':'expect to lose about '+rm(-R.profit)}, with ${R.loss<.0005?'almost no':'a '+pc(R.loss)} chance of losing money.`;
   tl.querySelectorAll('button').forEach(b=>{const s=b.dataset.n===T;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});$('#v').setAttribute('aria-label',T);
   $('#v').innerHTML=V[T]();const on=(i,f)=>$(i)&&($(i).onchange=f),cl=(e,x)=>Math.min(+e.max||1e6,Math.max(+e.min,isFinite(parseFloat(e.value))?+e.value:x));
   on('#lim',e=>LIM=cl(e.target,10));on('#sl',e=>{SL=cl(e.target,95);draw()});on('#oc',e=>{OC=cl(e.target,500);draw()});on('#cus',e=>{CUS[e.target.name]=cl(e.target,0);draw()});
-  if($('#run'))$('#run').onclick=optimize;if($('#use'))$('#use').onclick=()=>{const b=OPT.best;E.qty.value=b.q;E.price.value=b.price;T='Overview';read()}}
-async function optimize(){LIM=Math.min(50,Math.max(0,+$('#lim').value||0));const id=++busy,ps=[...new Set(Array.from({length:21},(_,i)=>+(P.price*(.75+.03*i)).toFixed(2)))],lo=Math.max(500,Math.floor(P.qty*.3)),hi=Math.max(lo+1500,P.qty*1.8),qs=[...new Set(Array.from({length:31},(_,i)=>Math.floor((lo+(hi-lo)*i/30)/50)*50))];
+  if($('#run'))$('#run').onclick=optimize;if($('#use'))$('#use').onclick=()=>{const b=OPT.best;E.qty.value=b.q;E.price.value=b.price;T='Overview';read()};wire()}
+async function optimize(){LIM=Math.min(50,Math.max(0,+$('#lim').value||0));const id=++busy,ps=[...new Set(Array.from({length:21},(_,i)=>+(P.price*(.75+.03*i)).toFixed(2)))],up=P.d.up,sz=up?Math.max(1,Math.round(P.qty/100)):50,lo=Math.max(up?1:500,Math.floor(P.qty*.3)),hi=up?P.qty*1.8+1:Math.max(lo+1500,P.qty*1.8),qs=[...new Set(Array.from({length:31},(_,i)=>Math.floor((lo+(hi-lo)*i/30)/sz)*sz).filter(q=>q>0))];
   OPT={ps,qs,g:[],best:null,done:false};
   for(const x of ps){OPT.g.push(simMany(P,qs,x,1500).map(({s,...r})=>r));if(T==='Optimizer'){draw();$('#run').disabled=true}await new Promise(r=>setTimeout(r));if(id!==busy)return}
-  OPT.g.flat().forEach(r=>{if(r.loss<=LIM/100&&(!OPT.best||r.profit>OPT.best.profit))OPT.best=r});OPT.done=true;draw()}
+  OPT.g.flat().forEach(r=>{if(r.loss<=LIM/100&&(!OPT.best||r[OBJ]>OPT.best[OBJ]))OPT.best=r});OPT.done=true;draw()}
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-t]'),b=$('#tip');if(!t)return b.style.display='none';b.textContent=t.dataset.t;b.style.display='block';b.style.left=Math.min(e.clientX+14,innerWidth-b.offsetWidth-8)+'px';b.style.top=Math.max(4,e.clientY-b.offsetHeight-10)+'px'});
 let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ww){ww=innerWidth;clearTimeout(tm);tm=setTimeout(draw,150)}});
-defaults();
+opts();const hp=new URLSearchParams(location.hash.slice(1)),hi=D.findIndex(d=>d.sku===hp.get('sku'));if(hi>=0)E.sku.value=hi;defaults();if(hi>=0){[...F,...G].forEach(([k])=>{const x=parseFloat(hp.get(k));if(isFinite(x))E[k].value=x});read()}
 </script>
 </body>
 </html>
