@@ -31,11 +31,12 @@ export interface WorkExperience {
 export interface Project {
   id: string;
   title: string;
-  category: 'Artificial Intelligence & NLP' | 'Machine Learning & RecSys' | 'IoT & Embedded' | 'Low-Level & Assembly' | 'Computer Vision & OCR';
+  category: 'Artificial Intelligence & NLP' | 'Machine Learning & RecSys' | 'IoT & Embedded' | 'Low-Level & Assembly' | 'Computer Vision & OCR' | 'AI & Supply Chain Analytics';
   year: string;
   summary: string;
   details: string;
   technologies: string[];
+  liveUrl?: string;
   demoUrl?: string;
   repoUrl?: string;
   keyFeature: string;
