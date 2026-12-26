@@ -638,14 +638,14 @@ export default function App() {
                 <div className="border-b-2 border-black pb-2 flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-bold font-serif text-[#000080]">
-                      PROJECTS · FROM CV SPECIFICATIONS
+                      PROJECTS
                     </h2>
                     <p className="text-xs text-gray-600 font-mono">
-                      Complete list of projects directly from Md Al Amin Rafi's curriculum vitae.
+                      AI, machine learning and IoT projects by Md Al Amin Rafi.
                     </p>
                   </div>
                   <span className="text-xs font-mono text-gray-500">
-                    Total: {data.projects.length} Verified Projects
+                    Total: {data.projects.length} Projects
                   </span>
                 </div>
 
@@ -691,6 +691,17 @@ export default function App() {
                           ))}
                         </div>
 
+                        <div className="flex flex-wrap gap-2">
+                        {proj.liveUrl && (
+                        <a
+                          href={proj.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-2.5 py-1 bevel-button font-bold text-xs text-[#b00000]"
+                        >
+                          ▶ Open Live Demo
+                        </a>
+                        )}
                         {proj.demoUrl && (
                         <a
                           href={proj.demoUrl}
@@ -701,6 +712,7 @@ export default function App() {
                           🔗 View on GitHub ({data.personalInfo.github.replace('https://github.com/', '').replace(/\/$/, '')})
                         </a>
                         )}
+                        </div>
                       </div>
                     </div>
                   ))}
