@@ -36,6 +36,19 @@ export const initialPortfolioData: PortfolioData = {
   ],
   projects: [
     {
+      id: 'proj-5',
+      title: 'SupplyTwin: AI Supply Chain Digital Twin',
+      category: 'AI & Supply Chain Analytics',
+      year: '2026',
+      summary: 'Tests a stock order before you pay for it: expected profit, loss risk, and the best quantity and price.',
+      details: 'Forecasts demand for each product with gradient boosting and a Poisson GLM, then simulates thousands of possible futures with shipping delays, demand swings, currency changes and supplier shortfalls. Includes a price and quantity optimizer, what-if scenarios, sensitivity analysis, a Streamlit dashboard and a REST API.',
+      technologies: ['Python', 'Scikit-Learn', 'NumPy / SciPy', 'Streamlit', 'FastAPI', 'PostgreSQL', 'Docker'],
+      keyFeature: 'Demand forecast feeding a Monte Carlo simulation and risk-limited optimizer',
+      liveUrl: '/projects/supplytwin/',
+      demoUrl: 'https://github.com/justinrafi007/supplytwin',
+      repoUrl: 'https://github.com/justinrafi007/supplytwin',
+    },
+    {
       id: 'proj-1',
       title: 'AI-Based Prescription Analysis',
       category: 'Computer Vision & OCR',
