@@ -141,4 +141,4 @@ export interface PortfolioData {
 
 export type RetroTheme = 'win95' | 'netscape' | 'geocities' | 'cern91';
 
-export type ActiveTab = 'overview' | 'skills' | 'projects' | 'research' | 'publications' | 'education' | 'guestbook' | 'terminal' | 'editor';
+export type ActiveTab = 'overview' | 'skills' | 'projects' | 'research' | 'publications' | 'articles' | 'education' | 'guestbook' | 'terminal' | 'editor';

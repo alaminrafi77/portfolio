@@ -11,6 +11,8 @@ import { CvImportWizard } from './components/retro/CvImportWizard';
 import { CvPrintView } from './components/retro/CvPrintView';
 import { Windows95LoginModal } from './components/retro/Windows95LoginModal';
 import { PublicationsView } from './components/retro/PublicationsView';
+import { ArticlesView } from './components/retro/ArticlesView';
+import { publishKey } from './utils/articles';
 import { playRetroClick, playWinStartupChime, playRetroBeep } from './utils/audio';
 import profilePhoto from './assets/md_al_amin_rafi.jpg';
 
@@ -36,7 +38,7 @@ export default function App() {
     return initialPortfolioData;
   });
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>('overview');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => (window.location.hash === '#articles' ? 'articles' : 'overview'));
   const [theme, setTheme] = useState<RetroTheme>('win95');
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [crtEnabled, setCrtEnabled] = useState(false);
@@ -92,6 +94,7 @@ export default function App() {
   const handleLogout = () => {
     playRetroClick(soundEnabled);
     setIsAuthenticated(false);
+    publishKey.clear();
     try {
       localStorage.removeItem('alamin_auth_admin');
       sessionStorage.removeItem('alamin_auth_admin');
@@ -773,6 +776,14 @@ export default function App() {
             )}
 
             {/* TAB: PUBLICATIONS */}
+            {activeTab === 'articles' && (
+              <ArticlesView
+                isAdmin={isAuthenticated}
+                soundEnabled={soundEnabled}
+                onLogin={() => handleRequireAuth(() => {}, 'Log on to write and publish articles.')}
+              />
+            )}
+
             {activeTab === 'publications' && (
               <PublicationsView publications={data.publications ?? []} soundEnabled={soundEnabled} />
             )}
