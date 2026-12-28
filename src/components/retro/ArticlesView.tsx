@@ -6,14 +6,28 @@ import {
 import { playRetroClick } from '../../utils/audio';
 
 const DRAFT = 'alamin_article_draft';
-const NEW_KEY_URL = 'https://github.com/settings/personal-access-tokens/new';
+const NEW_KEY_URL = 'https://github.com/settings/personal-access-tokens/new?name=arafi-articles&target_name=alaminrafi77&expires_in=90&contents=write';
 const BTN = 'px-3 py-1.5 bevel-button font-bold text-xs disabled:opacity-50';
 const FIELD = 'w-full bevel-field p-2 text-sm text-black';
 
-type Draft = Omit<Article, 'tags' | 'published' | 'updated'> & { tags: string; original?: string; published?: string };
+type Draft = Omit<Article, 'tags' | 'published' | 'updated'> & { tags: string; attachments: string[]; original?: string; published?: string };
 type Previews = Record<string, string>;
 
-const emptyDraft: Draft = { slug: '', title: '', category: CATEGORIES[0], summary: '', tags: '', cover: '', body: '' };
+const emptyDraft: Draft = { slug: '', title: '', category: CATEGORIES[0], summary: '', tags: '', cover: '', body: '', attachments: [] };
+
+// Photos and PDFs sit at the end of a post as Markdown lines; the form shows them as thumbnails.
+const ATTACHMENT = /^!?\[[^\]]*\]\(\/articles\/files\/[\w.-]+\)$/;
+const splitBody = (text: string) => {
+  const lines = text.split('\n');
+  const attachments: string[] = [];
+  while (lines.length && (!lines[lines.length - 1].trim() || ATTACHMENT.test(lines[lines.length - 1].trim()))) {
+    const line = lines.pop()!.trim();
+    if (line) attachments.unshift(line);
+  }
+  return { body: lines.join('\n'), attachments };
+};
+const fileOf = (attachment: string) => attachment.slice(attachment.lastIndexOf('](') + 2, -1);
+const firstImage = (a: Article) => a.cover || a.body.match(/!\[[^\]]*\]\((\/articles\/files\/[\w.-]+)\)/)?.[1];
 
 const readDataUrl = (blob: Blob) =>
   new Promise<string>((resolve, reject) => {
@@ -118,7 +132,7 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
     setFiles([]);
     let saved = emptyDraft;
     try {
-      saved = { ...emptyDraft, ...JSON.parse(localStorage.getItem(DRAFT) || '{}') };
+      saved = { ...emptyDraft, ...JSON.parse(localStorage.getItem(DRAFT) || '{}'), cover: '', attachments: [] };
     } catch {
       // ignore
     }
@@ -129,7 +143,7 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
     playRetroClick(soundEnabled);
     setNotice(null);
     setFiles([]);
-    setDraft({ ...a, tags: a.tags.join(', '), original: a.slug });
+    setDraft({ ...a, ...splitBody(a.body), tags: a.tags.join(', '), original: a.slug });
   };
 
   const saveKey = (e: React.FormEvent) => {
@@ -145,20 +159,22 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
   };
 
   const addFile = (e: React.ChangeEvent<HTMLInputElement>, asCover: boolean) => {
-    const file = e.target.files?.[0];
+    const picked = Array.from(e.target.files ?? []);
     e.target.value = '';
-    if (!file) return;
+    if (!picked.length) return;
     run(async () => {
-      const f = await prepareFile(file);
-      if (asCover && !f.isImage) throw new Error('The cover must be a picture.');
-      setFiles((all) => [...all, { path: f.path, base64: f.base64 }]);
-      setPreviews((all) => ({ ...all, [f.path]: f.preview }));
-      setDraft((d) => {
-        if (!d) return d;
-        if (asCover) return { ...d, cover: f.path };
-        const label = file.name.replace(/\.[^.]+$/, '').replace(/[[\]]/g, '');
-        return { ...d, body: `${d.body.trimEnd()}\n\n${f.isImage ? '!' : ''}[${label}](${f.path})\n\n`.trimStart() };
-      });
+      for (const file of picked) {
+        const f = await prepareFile(file);
+        if (asCover && !f.isImage) throw new Error('The cover must be a picture.');
+        const label = f.isImage ? '' : file.name.replace(/[[\]]/g, '');
+        setFiles((all) => [...all, { path: f.path, base64: f.base64 }]);
+        setPreviews((all) => ({ ...all, [f.path]: f.preview }));
+        setDraft((d) => {
+          if (!d) return d;
+          if (asCover) return { ...d, cover: f.path };
+          return { ...d, attachments: [...d.attachments, `${f.isImage ? '!' : ''}[${label}](${f.path})`] };
+        });
+      }
     });
   };
 
@@ -166,19 +182,32 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
     run(async () => {
       if (!draft) return;
       const now = new Date().toISOString();
-      const title = draft.title.trim();
-      if (!title || !draft.body.trim()) throw new Error('Please add a title and some text.');
-      const slug = slugify(draft.slug || title) || `post-${now.slice(0, 16).replace(/\D/g, '')}`;
+      let text = draft.body.trim();
+      if (!text && !draft.title.trim() && !draft.attachments.length) throw new Error('Write something or add a photo first.');
+      let title = draft.title.trim();
+      if (!title) {
+        // No title given: a short first line becomes the title, a long one is shortened.
+        const [first, ...rest] = text.split('\n');
+        const clean = first.replace(/[#*_>`~]/g, '').trim();
+        if (!clean || /^https?:/i.test(clean)) title = `Post, ${formatDate(now)}`;
+        else if (clean.length <= 80) {
+          title = clean;
+          text = rest.join('\n').trim();
+        } else title = `${clean.slice(0, 77)}...`;
+      }
+      const body = [text, ...draft.attachments].filter(Boolean).join('\n\n');
+      let slug = slugify(draft.slug || title) || `post-${now.slice(0, 16).replace(/\D/g, '')}`;
+      if (!draft.slug && store?.articles.some((x) => x.slug === slug)) slug += `-${now.slice(0, 19).replace(/\D/g, '')}`;
       if (slug === 'files') throw new Error('Please choose a different link name.');
-      const plain = draft.body.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#*_>`~]/g, '').replace(/\s+/g, ' ').trim();
+      const plain = text.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#*_>`~]/g, '').replace(/\s+/g, ' ').trim();
       const article: Article = {
         slug,
         title,
         category: draft.category,
-        summary: draft.summary.trim() || (plain.length > 155 ? `${plain.slice(0, 152)}...` : plain),
+        summary: draft.summary.trim() || (plain.length > 155 ? `${plain.slice(0, 152)}...` : plain || title),
         tags: draft.tags.split(',').map((t) => t.trim()).filter(Boolean),
         cover: draft.cover || undefined,
-        body: draft.body.trim(),
+        body,
         published: draft.published || now,
         updated: now,
       };
@@ -244,7 +273,6 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
           <p className="text-xs text-gray-600 font-mono">Articles, tutorials, project notes and updates.</p>
         </div>
         {!isAdmin && <button className={BTN} onClick={onLogin}>🔑 Log in to post</button>}
-        {canPost && !draft && store && <button className={`${BTN} text-[#000080]`} onClick={startNew}>✏️ New Post</button>}
       </div>
 
       {notice && (
@@ -275,51 +303,68 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
 
       {draft && canPost && (
         <div className="bg-[#c0c0c0] bevel-outset p-4 space-y-3 text-sm">
-          <h3 className="font-bold">{draft.original ? 'Edit post' : 'New post'}</h3>
-          <label className="block font-bold">Title
-            <input className={FIELD} value={draft.title} onChange={(e) => edit({ ...draft, title: e.target.value })} />
-          </label>
-          <div className="grid sm:grid-cols-2 gap-3">
-            <label className="block font-bold">Type
-              <select className={FIELD} value={draft.category} onChange={(e) => edit({ ...draft, category: e.target.value })}>
-                {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
-              </select>
-            </label>
-            <label className="block font-bold">Tags (separate with commas)
-              <input className={FIELD} value={draft.tags} onChange={(e) => edit({ ...draft, tags: e.target.value })} />
-            </label>
-          </div>
-          <label className="block font-bold">Short summary (optional, shown on Google and in the list)
-            <input className={FIELD} maxLength={200} value={draft.summary} onChange={(e) => edit({ ...draft, summary: e.target.value })} />
-          </label>
-          <label className="block font-bold">Link name (optional, English letters)
-            <input className={FIELD} placeholder={slugify(draft.title) || 'my-post'} value={draft.slug} onChange={(e) => edit({ ...draft, slug: e.target.value })} />
-          </label>
-          <div className="flex flex-wrap gap-2 items-center">
-            <label className={BTN}>🖼️ {draft.cover ? 'Change cover' : 'Cover picture'}
-              <input type="file" className="sr-only" accept="image/*" onChange={(e) => addFile(e, true)} />
-            </label>
-            {draft.cover && <button className={BTN} onClick={() => edit({ ...draft, cover: '' })}>Remove cover</button>}
-            <label className={BTN}>📎 Add picture or PDF
-              <input type="file" className="sr-only" accept="image/*,.pdf" onChange={(e) => addFile(e, false)} />
-            </label>
-            <button className={BTN} onClick={() => setShowPreview(!showPreview)}>{showPreview ? '✏️ Write' : '👁️ Preview'}</button>
-          </div>
-          {draft.cover && <img src={src(draft.cover)} alt="Cover" className="max-h-40 border-2 border-gray-600" />}
+          <h3 className="font-bold">{draft.original ? 'Edit post' : 'Create post'}</h3>
           {showPreview ? (
-            <div className="bg-white p-4 bevel-inset min-h-64"><Body body={draft.body} previews={previews} /></div>
+            <div className="bg-white p-4 bevel-inset min-h-40"><Body body={[draft.body, ...draft.attachments].join('\n\n')} previews={previews} /></div>
           ) : (
-            <label className="block font-bold">Text
-              <textarea className={`${FIELD} min-h-72 font-normal`} value={draft.body} onChange={(e) => edit({ ...draft, body: e.target.value })} />
-              <span className="font-normal text-xs">
-                ## Heading, **bold**, - list, [link text](https://...). Put a YouTube link on its own line to show the video.
-              </span>
-            </label>
+            <textarea className={`${FIELD} min-h-40 !text-base`} aria-label="Post text" placeholder="What do you want to share?" autoFocus
+              value={draft.body} onChange={(e) => edit({ ...draft, body: e.target.value })} />
           )}
-          <div className="flex gap-2">
-            <button className={`${BTN} text-[#006000]`} disabled={busy} onClick={submit}>{busy ? 'Please wait...' : draft.original ? 'Save changes' : 'Publish'}</button>
-            <button className={BTN} disabled={busy} onClick={() => setDraft(null)}>Close</button>
+          {draft.attachments.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {draft.attachments.map((a) => (
+                <div key={a} className="relative bg-white border-2 border-gray-600">
+                  {a.startsWith('!')
+                    ? <img src={src(fileOf(a))} alt="Attached photo" className="h-28 w-28 object-cover" />
+                    : <span className="flex h-28 w-28 items-center p-2 text-xs break-all">📄 {a.slice(1, a.lastIndexOf(']('))}</span>}
+                  <button aria-label="Remove file" className="absolute top-0 right-0 w-6 h-6 bevel-button font-bold"
+                    onClick={() => edit({ ...draft, attachments: draft.attachments.filter((x) => x !== a) })}>✕</button>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label className={`${BTN} !text-sm`}>📷 Photo / PDF
+              <input type="file" multiple className="sr-only" accept="image/*,.pdf" onChange={(e) => addFile(e, false)} />
+            </label>
+            <div className="flex gap-2">
+              <button className={BTN} disabled={busy} onClick={() => setDraft(null)}>Close</button>
+              <button className={`${BTN} !text-sm !px-6 text-[#006000]`} disabled={busy} onClick={submit}>{busy ? 'Please wait...' : draft.original ? 'Save' : 'Post'}</button>
+            </div>
           </div>
+          <details className="border-t border-gray-500 pt-2">
+            <summary className="cursor-pointer">More options (title, type, cover, preview)</summary>
+            <div className="space-y-3 pt-3">
+              <label className="block font-bold">Title (optional, otherwise your first line is used)
+                <input className={FIELD} value={draft.title} onChange={(e) => edit({ ...draft, title: e.target.value })} />
+              </label>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <label className="block font-bold">Type
+                  <select className={FIELD} value={draft.category} onChange={(e) => edit({ ...draft, category: e.target.value })}>
+                    {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+                  </select>
+                </label>
+                <label className="block font-bold">Tags (separate with commas)
+                  <input className={FIELD} value={draft.tags} onChange={(e) => edit({ ...draft, tags: e.target.value })} />
+                </label>
+              </div>
+              <label className="block font-bold">Short summary (shown on Google and in the list)
+                <input className={FIELD} maxLength={200} value={draft.summary} onChange={(e) => edit({ ...draft, summary: e.target.value })} />
+              </label>
+              <label className="block font-bold">Link name (English letters)
+                <input className={FIELD} placeholder={slugify(draft.title) || 'my-post'} value={draft.slug} onChange={(e) => edit({ ...draft, slug: e.target.value })} />
+              </label>
+              <div className="flex flex-wrap gap-2 items-center">
+                <label className={BTN}>🖼️ {draft.cover ? 'Change cover' : 'Cover picture'}
+                  <input type="file" className="sr-only" accept="image/*" onChange={(e) => addFile(e, true)} />
+                </label>
+                {draft.cover && <button className={BTN} onClick={() => edit({ ...draft, cover: '' })}>Remove cover</button>}
+                <button className={BTN} onClick={() => setShowPreview(!showPreview)}>{showPreview ? '✏️ Write' : '👁️ Preview'}</button>
+              </div>
+              {draft.cover && <img src={src(draft.cover)} alt="Cover" className="max-h-40 border-2 border-gray-600" />}
+              <p className="text-xs">In the text: ## Heading, **bold**, - list. A YouTube link on its own line shows the video.</p>
+            </div>
+          </details>
         </div>
       )}
 
@@ -351,6 +396,11 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
 
       {!draft && !open && (
         <>
+          {canPost && store && (
+            <button onClick={startNew} className="w-full bevel-field p-4 text-left text-base text-gray-600 flex justify-between gap-2 cursor-text">
+              <span>What do you want to share?</span><span>📷 ✏️</span>
+            </button>
+          )}
           {articles.length > 0 && (
             <div className="flex flex-wrap gap-1">
               {['All', ...CATEGORIES.filter((c) => articles.some((a) => a.category === c))].map((c) => (
@@ -361,7 +411,7 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
           {shown.map((a) => (
             <button key={a.slug} onClick={() => { playRetroClick(soundEnabled); setNotice(null); setOpenSlug(a.slug); }}
               className="w-full text-left border-2 border-gray-400 bg-[#fbfbfb] hover:border-[#000080] p-3 flex flex-col sm:flex-row gap-4 cursor-pointer">
-              {a.cover && <img src={src(a.cover)} alt="" className="w-full sm:w-44 h-28 object-cover border border-gray-500" />}
+              {firstImage(a) && <img src={src(firstImage(a))} alt="" className="w-full sm:w-44 h-28 object-cover border border-gray-500" />}
               <span className="block min-w-0">
                 <span className="block text-base font-bold font-serif text-[#000080]">{a.title}</span>
                 <span className="block text-[11px] font-mono text-gray-600 my-1">{a.category} · {formatDate(a.published)}</span>
