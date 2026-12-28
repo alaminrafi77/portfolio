@@ -1,1 +1,15 @@
-{ "articles": [], "removed": [] }
+{
+  "articles": [
+    {
+      "slug": "this-is-a-test-post",
+      "title": "this is a test post",
+      "category": "Article",
+      "summary": "this is a test post",
+      "tags": [],
+      "body": "",
+      "published": "2026-12-28T16:45:11.992Z",
+      "updated": "2026-12-28T16:45:11.992Z"
+    }
+  ],
+  "removed": []
+}
