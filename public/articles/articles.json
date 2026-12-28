@@ -1,5 +1,22 @@
 {
-  "articles": [],
+  "articles": [
+    {
+      "slug": "ai-agents-2027-malaysia-ai-law",
+      "title": "AI Agents in 2027: What Malaysian Businesses Should Know Before the New AI Law",
+      "category": "Article",
+      "summary": "AI agents are moving into everyday work just as Malaysia prepares its first AI law. What is changing in 2027, and five steps businesses can take now.",
+      "tags": [
+        "AI agents",
+        "agentic AI",
+        "Malaysia",
+        "AI Governance Bill",
+        "2027"
+      ],
+      "body": "AI is moving from answering questions to doing work. In 2027 a second shift is expected in Malaysia: the country's first law written specifically for AI should reach Parliament. If you run a business here, both matter to you.\n\n## What is an AI agent?\n\nA chatbot replies to you. An AI agent takes a goal, plans the steps, uses tools such as email, files or a database, and carries the task through.\n\nFor example, a chatbot can write a payment reminder. An agent can check which invoices are overdue, write each reminder, send it and update your record.\n\n## How fast is it growing?\n\nTwo reports from December 2026 show the pace:\n\n- **HPE** surveyed 2,450 IT leaders. It found that [82% of enterprises are piloting or deploying agentic AI](https://www.techfinitive.com/hpe-research-finds-agentic-ai-adoption-outpacing-enterprise-readiness/), but only 21% let agents take autonomous actions in production.\n- **OpenAI** reported that agent products made up [76% of its enterprise output tokens](https://news.aibase.com/flash/811221310084252929) by the end of November, up from 3% a year earlier. This is OpenAI's own data, so it does not describe the whole market.\n\nThe gap in the HPE numbers is the real story. Most companies are trying agents, but few trust them to act alone.\n\n## What is changing in Malaysia?\n\nMalaysia does not have a dedicated AI law yet. In October, Digital Minister Gobind Singh Deo said the draft AI Governance Bill was complete and is [expected in Parliament in early 2027](https://theedgemalaysia.com/node/823773).\n\nBased on what has been published so far:\n\n- **It is risk-based.** Higher-risk systems would face [stricter rules on risk assessment, documentation and human oversight](https://theedgemalaysia.com/node/824790). Lower-risk systems would face lighter ones.\n- **It covers users, not only developers.** A company using AI for hiring or loan approvals could have responsibilities, even if it bought the tool from someone else.\n- **Overseas tools may count.** The July consultation paper proposed covering [systems used by a Malaysia-based company, even when hosted abroad](https://www.techbarrista.com/malaysia-ai-governance-bill/).\n\nThe Bill still needs Cabinet approval and a vote in Parliament, so the details can change.\n\n## Five things to do now\n\n1. **List every AI tool you use.** Include the ones staff use on their own.\n2. **Start with one low-risk task.** Sorting documents or drafting replies is a better first step than approving payments.\n3. **Keep a person in control.** Ask for human approval before an agent sends money, signs anything or makes a decision about a person.\n4. **Limit access.** Give an agent only the files and accounts it needs, and never share your main password with it.\n5. **Keep a log.** Record what the agent did and when, so you can find and fix mistakes.\n\nThese steps are useful whatever the final law says. They also make an agent cheaper to fix when it goes wrong.\n\n## Final thought\n\nThe businesses that gain most from AI agents in 2027 may not be the ones that automate the most. They will be the ones that know what their agents are doing.\n\n*This article is general information, not legal advice. It reflects what was public on 29 December 2026.*",
+      "published": "2026-12-28T17:10:39.304Z",
+      "updated": "2026-12-28T17:10:39.304Z"
+    }
+  ],
   "removed": [
     "this-is-a-test-post"
   ]
