@@ -409,8 +409,9 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
             </div>
           )}
           {shown.map((a) => (
-            <button key={a.slug} onClick={() => { playRetroClick(soundEnabled); setNotice(null); setOpenSlug(a.slug); }}
-              className="w-full text-left border-2 border-gray-400 bg-[#fbfbfb] hover:border-[#000080] p-3 flex flex-col sm:flex-row gap-4 cursor-pointer">
+            <div key={a.slug} className="border-2 border-gray-400 bg-[#fbfbfb] hover:border-[#000080] p-3">
+            <button onClick={() => { playRetroClick(soundEnabled); setNotice(null); setOpenSlug(a.slug); }}
+              className="w-full text-left flex flex-col sm:flex-row gap-4 cursor-pointer">
               {firstImage(a) && <img src={src(firstImage(a))} alt="" className="w-full sm:w-44 h-28 object-cover border border-gray-500" />}
               <span className="block min-w-0">
                 <span className="block text-base font-bold font-serif text-[#000080]">{a.title}</span>
@@ -418,6 +419,8 @@ export const ArticlesView: React.FC<Props> = ({ isAdmin, soundEnabled, onLogin }
                 <span className="block text-sm text-gray-800">{a.summary}</span>
               </span>
             </button>
+            <a href={`/articles/${a.slug}/`} target="_blank" rel="noopener" aria-label={`View more: ${a.title}`} className={`${BTN} inline-block mt-3 text-black no-underline`}>View more →</a>
+            </div>
           ))}
           {!shown.length && (
             <p className="p-6 text-center text-sm font-mono text-gray-600 border border-dashed border-gray-400">
